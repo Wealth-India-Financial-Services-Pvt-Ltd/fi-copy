@@ -17,7 +17,7 @@ The same steps, with screenshots-level detail, are in `docs/team-guide.html` (op
 **First time only**
 
 1. Install Claude Code: [claude.com/claude-code](https://claude.com/claude-code). Sign in with your FundsIndia account.
-2. You need to be in the company GitHub organisation (`Wealth-India-Financial-Services-Pvt-Ltd`); this repo is private. Ask Ruchika if you are not.
+2. The repo is public, so anyone can clone it or download it. To push your register entries back you need to be in the company GitHub organisation (`Wealth-India-Financial-Services-Pvt-Ltd`) and on the product team; ask Ruchika if you are not.
 3. In Terminal:
 
    ```
