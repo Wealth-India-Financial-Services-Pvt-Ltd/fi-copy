@@ -29,7 +29,7 @@ When a request is about copy and does not use the command, still follow the skil
 - Statuses: Written, Partial, To write, Draft, Reviewed, Approved. The agent writes Draft; product sets Reviewed; Compliance sets Approved.
 - Commit only when asked. Commits touch `copy/` only, unless the person is changing the skill or the rules on purpose.
 - The organisation's GitHub rules on `main`: every change arrives through a pull request (squash merge, no reviewer required, review threads resolved), commits must carry a verified signature, and history is linear. So "push this" means: commit on a branch, `git push -u origin <branch>`, `gh pr create --fill`, then `gh pr merge --squash --delete-branch`, and `git pull` on `main`. Signing: `git config gpg.format ssh`, `git config user.signingkey ~/.ssh/<key>.pub`, `git config commit.gpgsign true`, with `user.name` and `user.email` set in this repo to the person's GitHub identity, and the key registered on GitHub as a signing key. If a push is refused for signatures, say so and stop; do not try to bypass the rule.
-- Nothing here is a secret, and nothing secret may be added: no customer data, no real PANs or account numbers, no credentials. Placeholders like `{amount}` and `{date}` stand in for anything the system supplies.
+- **This repo is public** (made so 16 Dec 2026). Nothing here is a secret, and nothing secret may be added: no customer data, no real PANs or account numbers, no credentials, no interview participants' names, no full Google Doc or Drive IDs, no links to private documents beyond the ones already here. Placeholders like `{amount}` and `{date}` stand in for anything the system supplies.
 
 ## Where the context came from
 
