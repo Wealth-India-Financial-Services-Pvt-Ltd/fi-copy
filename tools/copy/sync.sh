@@ -21,6 +21,10 @@
 # every edit. The hooks are the backstop, so nothing is left unshipped when a session ends.
 set -u
 
+# The whole run lives in one function, so bash parses the entire file before anything executes:
+# the script may overwrite its own file while reconciling the mirror.
+main() {
+
 MODE="${1:-status}"; shift || true
 MSG=""; DRY=0; QUIET=0
 while [ $# -gt 0 ]; do
@@ -55,6 +59,7 @@ else
   git -C "$HOME_DIR" remote get-url origin 2>/dev/null | grep -q '/fi-copy' || die "$HOME_DIR is not the fi-copy repo"
 fi
 HOME_DIR="$(cd "$HOME_DIR" && pwd)"
+git -C "$HOME_DIR" remote get-url origin | grep -q 'github\.com' || die "fi-copy's origin is not GitHub; refusing (a test clone must never ship into the real repo)"
 [ -n "$MIRROR_DIR" ] && MIRROR_DIR="$(cd "$MIRROR_DIR" && pwd)"
 BASE_FILE="$HOME_DIR/.git/ficopy-sync-base"
 STATUS_FILE="$HOME_DIR/.git/ficopy-sync-status"
@@ -258,3 +263,5 @@ fi
 git rev-parse HEAD > "$BASE_FILE"
 record ok "$MSG ($(git rev-parse --short HEAD))"
 say "shipped to fi-copy main as $(git rev-parse --short HEAD): $MSG"
+}
+main "$@"
