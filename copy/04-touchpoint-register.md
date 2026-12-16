@@ -563,3 +563,8 @@ Full copy for screens in section 6 once written. Each pack keeps the screen's SC
 | 2026-12-16 | HOME-T (version B) | No-CTA version of the transition: "PAN details done" pill, one value-prop heading, 2-second loader bar, auto-advance; second board on the design link | FiCopy for product |
 | 2026-12-16 | HOME-T, HOME-V, HOME-S0, SCR-018 (neighbour line), journey line | Transition between PAN confirm and the S0 wealth-plan widget: one PAN-status-agnostic version (revised from five variants on the user's instruction), Help answers, neighbour lines on SCR-018 and the S0 widget; review notes on the Figma landing frame | FiCopy for product |
 | 2026-12-16 | MSG-mandate-expiry, MSG-mandate-renewed, HOME-S7, HOME-S7m, SCR-104r, SCR-106 | Mandate-expiry copy pack for S7: push, reminder push, SMS, email, the S7 card (mandate variant), the renew screen and its Help answers, the mandate-status lines; HOME-S7's mandate variant now points at HOME-S7m (previous text kept); section 6a added for screen copy packs; MSG-mandate-renewed added as a neighbour the transaction PRD owns | copy agent (set-up test) |
+
+### SCR-B · from mirror · S1
+- Copy: b
+### SCR-A · from home · S1
+- Copy: a
