@@ -33,7 +33,7 @@ The register follows the investor's state of mind. Pick the row before writing.
 | Frustrated (something broke) | Accountable, specific, no excuses | "This one's on us. Your payment went through but the order didn't. Your money will be back by Friday, or we place the order today. Your choice." |
 | Celebrating (milestone) | Warm, understated | "You've invested every month for a year. That habit matters more than any single fund pick." |
 | Grieving (death in the family) | Gentle, human-led, unhurried | "We're very sorry. A dedicated person will guide you through this. There's no deadline today." |
-| Existing FundsIndia investor, blocked | Warm, welcoming, no fund counts | "Good to see you again, Priya. You already have an account with FundsIndia, and we value having you with us." |
+| Existing FundsIndia investor, blocked | Warm, welcoming, no fund counts, no "safe" | "Welcome, Priya. Everything you've invested is right where it was, in the FundsIndia app. Pick up where you left off." |
 
 ## 3. Message anatomy
 

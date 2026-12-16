@@ -87,17 +87,19 @@ Messages fire off moments in this flow, never off screens (doc 37). A push that 
 
 ### HOME-S0x · Existing FundsIndia investor, blocked
 - Surface: in-app, hero only · State: S0x · Before: SCR-009 mobile OTP (legacy lookup) · After: the FundsIndia app, or HELP-callback
-- Status: Draft (revised 2026-12-16 by FiCopy for product: the user asked for a crisper version; previously Written from docs/50, docs/49, the user's copy of 15 Dec)
+- Status: Reviewed (heading and body set by product on 2026-12-16, two comments on docs/50; carried into docs/50 v32 and docs/49 the same day). CTA wording still Draft, see Open
 - Screen design: `claude.ai/artifact/QoXvDMcXQ7yf76NFQoho9Y`, third board (16 Dec 2026)
 - Emotion: surprised, a flicker of worry ("where's my money?") → nothing is lost, I know where to go · Register: Cautious
 - Copy:
-  - Heading: "You're already with us, {first name}"
+  - Heading: "Welcome, {first name}" (product wrote "welcome Priya"; the comma is house style for a greeting with a name)
   - Body: "Everything you've invested is right where it was, in the FundsIndia app. Pick up where you left off."
-  - Primary: "Open the FundsIndia app" (opens the app, or the store listing if it isn't installed) · Secondary: "Questions? Request a callback" → HELP-callback
+  - Primary: "Go to FundsIndia" · Secondary: "Have questions? Request a callback" → HELP-callback
   - Footer legal line. Nothing else on the screen.
-  - Previous (2026-12-15, docs/50): "Good to see you again, Priya" · "You already have an account with FundsIndia, and we value having you with us. Your investments are safe and secure, and you can see and manage them any time in the FundsIndia app." · "Go to FundsIndia" · "Have questions? Request a callback"
+  - Previous (2026-12-15, docs/50): "Good to see you again, Priya" · "You already have an account with FundsIndia, and we value having you with us. Your investments are safe and secure, and you can see and manage them any time in the FundsIndia app."
+  - Previous heading proposed by FiCopy (2026-12-16, not taken): "You're already with us, {first name}"
 - Rule: no fund count, no dates (the new app cannot see the legacy book). No browsing, no baskets. "Safe" dropped from the body (held word; "right where it was" says the same without the promise).
-- Neighbours: docs/50 (`tools/notes/build_homepage_hifi.py`, frame s0x) and copy/05 still carry the previous text until this is approved.
+- Neighbours: docs/50 (`tools/notes/build_homepage_hifi.py`, frame s0x), docs/49 (`build_homepage_by_state.py`) and copy/05 carry this text.
+- Open: FiCopy's CTA wording, "Open the FundsIndia app" (opens the app, or the store listing if it isn't installed) and "Questions? Request a callback", is not yet decided; docs/50 keeps "Go to FundsIndia" · "Have questions? Request a callback" until product picks.
 
 ### HOME-S1 · Signed up, plan saved, KYC incomplete
 - Surface: in-app homepage · State: S1 · Before: plan saved from HOME-S0; any KYC step; KRA hold (MSG-OC2.6) · After: SCR-017.. KYC flow; HOME-S2 on KYC complete
@@ -556,6 +558,7 @@ Full copy for screens in section 6 once written. Each pack keeps the screen's SC
 | Date | Entry | Change | By |
 |---|---|---|---|
 | 2026-12-16 | all | Register seeded from docs/37, docs/43, docs/47, docs/48, docs/50 v30, the journey map and MVP-Design-Screens.xlsx | copy agent set-up |
+| 2026-12-16 | HOME-S0x | Product set the heading "Welcome, {first name}" and the body "Everything you've invested is right where it was…" by two comments on docs/50; carried into docs/50 v32, docs/49, copy/01, 03, 05 and the journey docx. CTA wording left open | product, via FiCopy |
 | 2026-12-16 | HOME-S0x | Crisper block screen for the existing investor: three lines, no "safe", CTA "Open the FundsIndia app"; third board on the transition design link; previous text kept | FiCopy for product |
 | 2026-12-16 | HOME-T (version B) | No-CTA version of the transition: "PAN details done" pill, one value-prop heading, 2-second loader bar, auto-advance; second board on the design link | FiCopy for product |
 | 2026-12-16 | HOME-T, HOME-V, HOME-S0, SCR-018 (neighbour line), journey line | Transition between PAN confirm and the S0 wealth-plan widget: one PAN-status-agnostic version (revised from five variants on the user's instruction), Help answers, neighbour lines on SCR-018 and the S0 widget; review notes on the Figma landing frame | FiCopy for product |
