@@ -61,7 +61,7 @@ fi
 HOME_DIR="$(cd "$HOME_DIR" && pwd)"
 git -C "$HOME_DIR" remote get-url origin | grep -q 'github\.com' || die "fi-copy's origin is not GitHub; refusing (a test clone must never ship into the real repo)"
 [ -n "$MIRROR_DIR" ] && MIRROR_DIR="$(cd "$MIRROR_DIR" && pwd)"
-BASE_FILE="$HOME_DIR/.git/ficopy-sync-base"
+BASE_DIR="$HOME_DIR/.git/ficopy-sync-base.d"   # per file: the content both sides last agreed on
 STATUS_FILE="$HOME_DIR/.git/ficopy-sync-status"
 record() { printf '%s %s: %s\n' "$1" "$(date '+%Y-%m-%d %H:%M')" "$2" > "$STATUS_FILE"; }
 fail() { record FAILED "$*"; die "$*"; }
@@ -113,8 +113,6 @@ if [ "$BRANCH" != main ]; then
   esac
 fi
 PREV_HEAD="$(git rev-parse HEAD)"
-BASE="$(cat "$BASE_FILE" 2>/dev/null || echo "$PREV_HEAD")"
-git cat-file -e "$BASE^{commit}" 2>/dev/null || BASE="$PREV_HEAD"
 
 if [ "$DRY" = 0 ]; then
   git fetch -q origin main || fail "fetch failed (offline?)"
@@ -158,22 +156,28 @@ put() {  # copy $1 -> $2, making the folder
   [ "$DRY" = 1 ] && return 0
   mkdir -p "$(dirname "$2")"; cp "$1" "$2"
 }
+agree() {  # both sides now hold $1 for home path $2: remember it as the base, at once
+  [ "$DRY" = 1 ] && return 0
+  mkdir -p "$BASE_DIR/$(dirname "$2")"; cp "$1" "$BASE_DIR/$2"
+}
 if [ -n "$MIRROR_DIR" ]; then
   for pair in $PAIRS; do
     hp="${pair%%:*}"; mp="${pair##*:}"
-    H="$HOME_DIR/$hp"; M="$MIRROR_DIR/$mp"; B="$TMP/base"
-    git show "$BASE:$hp" > "$B" 2>/dev/null || rm -f "$B"
-    if [ -f "$H" ] && [ -f "$M" ] && same "$H" "$M"; then continue; fi
+    H="$HOME_DIR/$hp"; M="$MIRROR_DIR/$mp"; B="$BASE_DIR/$hp"
+    if [ ! -f "$B" ]; then   # first run for this file: the last commit is the best guess at what both sides had
+      B="$TMP/base"; git show "HEAD:$hp" > "$B" 2>/dev/null || rm -f "$B"
+    fi
+    if [ -f "$H" ] && [ -f "$M" ] && same "$H" "$M"; then agree "$H" "$hp"; continue; fi
     CHANGED_ANY=1
-    if [ ! -f "$M" ]; then say "new in home   → mirror  $hp"; put "$H" "$M"; continue; fi
-    if [ ! -f "$H" ]; then say "new in mirror → home    $mp"; put "$M" "$H"; continue; fi
-    if [ -f "$B" ] && same "$M" "$B"; then say "home changed  → mirror  $hp"; put "$H" "$M"; continue; fi
-    if [ -f "$B" ] && same "$H" "$B"; then say "mirror changed → home   $mp"; put "$M" "$H"; continue; fi
+    if [ ! -f "$M" ]; then say "new in home   → mirror  $hp"; put "$H" "$M"; agree "$H" "$hp"; continue; fi
+    if [ ! -f "$H" ]; then say "new in mirror → home    $mp"; put "$M" "$H"; agree "$M" "$hp"; continue; fi
+    if [ -f "$B" ] && same "$M" "$B"; then say "home changed  → mirror  $hp"; put "$H" "$M"; agree "$H" "$hp"; continue; fi
+    if [ -f "$B" ] && same "$H" "$B"; then say "mirror changed → home   $mp"; put "$M" "$H"; agree "$M" "$hp"; continue; fi
     # both changed (or no base): try a clean three-way merge
     UNION=""; [ "$hp" = copy/04-touchpoint-register.md ] && UNION="--union"
     if [ -f "$B" ] && git merge-file $UNION -p "$M" "$B" "$H" > "$TMP/merged" 2>/dev/null; then
       say "both changed, merged cleanly        $hp"
-      put "$TMP/merged" "$H"; put "$TMP/merged" "$M"
+      put "$TMP/merged" "$H"; put "$TMP/merged" "$M"; agree "$TMP/merged" "$hp"
     else
       say "CONFLICT: both sides changed $hp; left untouched"
       CONFLICTS="$CONFLICTS $hp"
@@ -198,7 +202,6 @@ if [ "$DRY" = 1 ] && [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main 2
   say "GitHub main is ahead of this clone; run tools/copy/sync.sh pull"
 fi
 if [ -z "$PENDING" ]; then
-  [ "$DRY" = 0 ] && git rev-parse HEAD > "$BASE_FILE"
   if [ "$PREV_HEAD" != "$(git rev-parse HEAD)" ]; then say "pulled team changes into fi-copy and the mirror; nothing of ours to ship"
   else say "fi-copy, the mirror and GitHub are all the same; nothing to do"; fi
   [ "$MODE" = push ] && [ "$DRY" = 0 ] && record ok "nothing pending"
@@ -260,7 +263,6 @@ if ! ship_branch "$B"; then
   git checkout -q main 2>/dev/null
   fail "commit $B is on a local branch but push, PR or merge was refused (signature rule, team access or network). The next push run retries it"
 fi
-git rev-parse HEAD > "$BASE_FILE"
 record ok "$MSG ($(git rev-parse --short HEAD))"
 say "shipped to fi-copy main as $(git rev-parse --short HEAD): $MSG"
 }
