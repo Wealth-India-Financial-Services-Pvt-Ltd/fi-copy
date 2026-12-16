@@ -101,7 +101,7 @@ while ! mkdir "$LOCK" 2>/dev/null; do
   [ "$waited" -ge 90 ] && die "another sync has held the lock for 90 s; try again shortly"
   sleep 3; waited=$((waited+3))
 done
-trap 'rmdir "$LOCK" 2>/dev/null' EXIT
+TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"; rmdir "$LOCK" 2>/dev/null' EXIT
 
 # ---------- home repo must be on main, and fast-forwarded ----------
 cd "$HOME_DIR"
@@ -120,7 +120,21 @@ if [ "$DRY" = 0 ]; then
     # local uncommitted changes overlap the upstream change: park them, fast-forward, restore
     git stash push -q -u -m ficopy-sync || fail "cannot fast-forward main and cannot stash"
     git merge -q --ff-only origin/main || { git stash pop -q; fail "main has diverged from origin; fix by hand"; }
-    git stash pop -q || fail "upstream and local edits to the same lines in fi-copy; resolve the stash by hand"
+    if ! git stash pop -q 2>/dev/null; then
+      # The restore conflicted: both the team and this clone touched the same lines. Two people appending
+      # to the register is the everyday case, so resolve pure additions with a union; anything else stops.
+      for f in $(git diff --name-only --diff-filter=U); do
+        git show "stash@{0}^:$f" > "$TMP/sb" 2>/dev/null; git show "HEAD:$f" > "$TMP/so"; git show "stash@{0}:$f" > "$TMP/st"
+        if [ "$f" = copy/04-touchpoint-register.md ] && ! diff "$TMP/sb" "$TMP/so" | grep -q '^<' \
+           && ! diff "$TMP/sb" "$TMP/st" | grep -q '^<' && git merge-file --union -p "$TMP/so" "$TMP/sb" "$TMP/st" > "$TMP/sm"; then
+          git reset -q -- "$f"; cp "$TMP/sm" "$f"; say "team and local additions to $f combined"
+        else
+          git checkout -q -- . 2>/dev/null; git reset -q
+          fail "the team changed lines you also changed in $f; your version is in 'git stash' in fi-copy (and still in the mirror). Resolve by hand, then run sync.sh push"
+        fi
+      done
+      git stash drop -q
+    fi
   fi
 else
   git fetch -q origin main 2>/dev/null || true
@@ -150,7 +164,6 @@ fi
 
 # ---------- reconcile the mirror, three-way against the base commit ----------
 CONFLICTS=""; CHANGED_ANY=0
-TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"; rmdir "$LOCK" 2>/dev/null' EXIT
 same() { cmp -s "$1" "$2"; }
 put() {  # copy $1 -> $2, making the folder
   [ "$DRY" = 1 ] && return 0
@@ -164,18 +177,29 @@ if [ -n "$MIRROR_DIR" ]; then
   for pair in $PAIRS; do
     hp="${pair%%:*}"; mp="${pair##*:}"
     H="$HOME_DIR/$hp"; M="$MIRROR_DIR/$mp"; B="$BASE_DIR/$hp"
-    if [ ! -f "$B" ]; then   # first run for this file: the last commit is the best guess at what both sides had
-      B="$TMP/base"; git show "HEAD:$hp" > "$B" 2>/dev/null || rm -f "$B"
-    fi
     if [ -f "$H" ] && [ -f "$M" ] && same "$H" "$M"; then agree "$H" "$hp"; continue; fi
     CHANGED_ANY=1
     if [ ! -f "$M" ]; then say "new in home   → mirror  $hp"; put "$H" "$M"; agree "$H" "$hp"; continue; fi
     if [ ! -f "$H" ]; then say "new in mirror → home    $mp"; put "$M" "$H"; agree "$M" "$hp"; continue; fi
-    if [ -f "$B" ] && same "$M" "$B"; then say "home changed  → mirror  $hp"; put "$H" "$M"; agree "$H" "$hp"; continue; fi
-    if [ -f "$B" ] && same "$H" "$B"; then say "mirror changed → home   $mp"; put "$M" "$H"; agree "$M" "$hp"; continue; fi
-    # both changed (or no base): try a clean three-way merge
-    UNION=""; [ "$hp" = copy/04-touchpoint-register.md ] && UNION="--union"
-    if [ -f "$B" ] && git merge-file $UNION -p "$M" "$B" "$H" > "$TMP/merged" 2>/dev/null; then
+    if [ ! -f "$B" ]; then
+      # no record of the last agreed content (fresh clone, newly mapped file). If the mirror is simply an
+      # older committed version, home wins; otherwise nobody can tell which side is right, so stop.
+      stale=0
+      for sha in $(git log --format=%H -n 50 -- "$hp"); do
+        git show "$sha:$hp" > "$TMP/old" 2>/dev/null && same "$M" "$TMP/old" && { stale=1; break; }
+      done
+      if [ "$stale" = 1 ]; then say "mirror is an older version → mirror  $hp"; put "$H" "$M"; agree "$H" "$hp"; continue; fi
+      say "CONFLICT: no record of the last sync for $hp and both sides differ; left untouched"
+      CONFLICTS="$CONFLICTS $hp"; continue
+    fi
+    if same "$M" "$B"; then say "home changed  → mirror  $hp"; put "$H" "$M"; agree "$H" "$hp"; continue; fi
+    if same "$H" "$B"; then say "mirror changed → home   $mp"; put "$M" "$H"; agree "$M" "$hp"; continue; fi
+    # both changed: three-way merge. The register may take a union, but only when both sides purely
+    # added lines; an edit on one side next to an addition on the other would otherwise be duplicated.
+    UNION=""
+    if [ "$hp" = copy/04-touchpoint-register.md ] \
+       && ! diff "$B" "$H" | grep -q '^<' && ! diff "$B" "$M" | grep -q '^<'; then UNION="--union"; fi
+    if git merge-file $UNION -p "$M" "$B" "$H" > "$TMP/merged" 2>/dev/null; then
       say "both changed, merged cleanly        $hp"
       put "$TMP/merged" "$H"; put "$TMP/merged" "$M"; agree "$TMP/merged" "$hp"
     else
