@@ -88,6 +88,16 @@ if [ "$MODE" = hook-start ]; then
 fi
 [ "$MODE" = hook-end ] && MODE=push
 
+# ---------- one run at a time: several Claude sessions may call this together ----------
+LOCK="$HOME_DIR/.git/ficopy-sync.lock"
+waited=0
+while ! mkdir "$LOCK" 2>/dev/null; do
+  if [ -d "$LOCK" ] && [ -n "$(find "$LOCK" -maxdepth 0 -mmin +10 2>/dev/null)" ]; then rmdir "$LOCK" 2>/dev/null; continue; fi
+  [ "$waited" -ge 90 ] && die "another sync has held the lock for 90 s; try again shortly"
+  sleep 3; waited=$((waited+3))
+done
+trap 'rmdir "$LOCK" 2>/dev/null' EXIT
+
 # ---------- home repo must be on main, and fast-forwarded ----------
 cd "$HOME_DIR"
 BRANCH="$(git rev-parse --abbrev-ref HEAD)"
@@ -137,7 +147,7 @@ fi
 
 # ---------- reconcile the mirror, three-way against the base commit ----------
 CONFLICTS=""; CHANGED_ANY=0
-TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
+TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"; rmdir "$LOCK" 2>/dev/null' EXIT
 same() { cmp -s "$1" "$2"; }
 put() {  # copy $1 -> $2, making the folder
   [ "$DRY" = 1 ] && return 0
