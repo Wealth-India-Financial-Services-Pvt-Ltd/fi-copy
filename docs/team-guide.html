@@ -1,0 +1,167 @@
+<title>FiCopy Team Guide</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a single reading column with a sticky route switch; steps as numbered lists because they are sequences */
+:root{
+  --bg:#f7f6f2; --surface:#ffffff; --ink:#1d2430; --ink-2:#5a6271; --rule:#dfe0da;
+  --accent:#0f4c5c; --accent-soft:#e3eef0; --warn:#9a5b00; --warn-soft:#fbf1dc; --ok:#1f6b3a;
+  --display:"Fraunces", Georgia, "Times New Roman", serif;
+  --body:"IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono:"IBM Plex Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --bg:#15191f; --surface:#1d2229; --ink:#e8e9e4; --ink-2:#a3a9b3; --rule:#2e353e; --accent:#7fc4d1; --accent-soft:#1c3038; --warn:#e3b35b; --warn-soft:#2f2715; --ok:#7fcf9a; color-scheme:dark } }
+:root[data-theme="dark"]{ --bg:#15191f; --surface:#1d2229; --ink:#e8e9e4; --ink-2:#a3a9b3; --rule:#2e353e; --accent:#7fc4d1; --accent-soft:#1c3038; --warn:#e3b35b; --warn-soft:#2f2715; --ok:#7fcf9a; color-scheme:dark }
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding-block:2rem 4rem;padding-inline:16px}
+h1,h2,h3{font-family:var(--display);font-weight:600;text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:2.3rem;letter-spacing:-.01em}
+h2{font-size:1.5rem;margin-top:2.6rem;padding-top:1.2rem;border-top:1px solid var(--rule)}
+h3{font-size:1.12rem;margin-top:1.6rem;font-family:var(--body);font-weight:600}
+p{margin:.7rem 0;max-width:65ch}
+.lead{font-size:1.1rem;color:var(--ink-2);max-width:60ch}
+.eyebrow{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:.6rem}
+.meta{font-size:.86rem;color:var(--ink-2);margin-top:.8rem}
+ol,ul{padding-left:1.3rem;max-width:65ch}
+li{margin:.45rem 0}
+li>ul{margin-top:.3rem}
+code,kbd{font-family:var(--mono);font-size:.9em;background:var(--accent-soft);padding:.08em .35em;border-radius:3px}
+pre{font-family:var(--mono);font-size:.86rem;line-height:1.5;background:var(--surface);border:1px solid var(--rule);border-left:3px solid var(--accent);padding:.9rem 1rem;overflow-x:auto;border-radius:4px;margin:.8rem 0}
+pre code{background:none;padding:0}
+.routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.9rem;margin:1.2rem 0}
+.route{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:1rem 1.1rem;min-width:0}
+.route b{display:block;font-size:1.02rem;margin-bottom:.3rem}
+.route p{font-size:.92rem;color:var(--ink-2);margin:.3rem 0}
+.route .who{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:.8rem 0}
+th,td{text-align:left;vertical-align:top;padding:.55rem .6rem;border-bottom:1px solid var(--rule)}
+th{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);font-weight:600}
+.tbl{overflow-x:auto}
+.note{background:var(--warn-soft);border-left:3px solid var(--warn);padding:.7rem 1rem;border-radius:4px;margin:1rem 0;max-width:65ch}
+.note b{color:var(--warn)}
+.ex{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:1rem 1.1rem;margin:1rem 0;max-width:65ch}
+.ex .lab{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);font-weight:600;margin-bottom:.4rem}
+.ex p{margin:.4rem 0;font-size:.95rem}
+.tick{color:var(--ok);font-weight:600}
+a{color:var(--accent)}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto}}
+</style>
+
+<div class="wrap">
+  <p class="eyebrow">FundsIndia | One · product and design</p>
+  <h1>FiCopy, and how to use it every day</h1>
+  <p class="lead">FiCopy writes and reviews every word an investor reads or hears from FundsIndia | One: app screens, push, SMS, email, RM call scripts and Help answers. It writes in one voice, knows the research and the rules, and places each piece of copy next to the screens and messages around it, so a new screen never breaks the story on the screens before and after it.</p>
+  <p class="meta">Set up 16 Dec 2026 · Owner: Ruchika (product) · Rules live in the repo folder <code>copy/</code> · Reviewer sheet in the Drive folder “FiCopy — FundsIndia One copy agent”</p>
+
+  <h2>Pick your route</h2>
+  <div class="routes">
+    <div class="route"><span class="who">Product, PMs, anyone with Claude Code</span><b>A · Claude Code in the repo</b><p>Type <code>/FiCopy …</code>. Entries land in the register automatically and stay in git. The full-strength route.</p></div>
+    <div class="route"><span class="who">Design, marketing, CRM</span><b>B · A claude.ai Project</b><p>Same brain, in the browser. You paste the register entry it gives you into the sheet or send it to product.</p></div>
+    <div class="route"><span class="who">Reviewers, Compliance</span><b>C · The reviewer sheet</b><p>No agent needed. Read the Entries tab, change Status to Reviewed or Approved, add notes.</p></div>
+  </div>
+
+  <h2>Route A · Claude Code in the repo</h2>
+  <h3>First time only</h3>
+  <ol>
+    <li>Install Claude Code if you don't have it: <a href="https://claude.com/claude-code">claude.com/claude-code</a>. Sign in with your FundsIndia account.</li>
+    <li>Make sure you are in the company GitHub organisation (<code>Wealth-India-Financial-Services-Pvt-Ltd</code>). If you are not, ask Ruchika to add you; the repo is private.</li>
+    <li>In Terminal, clone the <code>fi-copy</code> repo and start Claude Code in it:
+      <pre><code>git clone https://github.com/Wealth-India-Financial-Services-Pvt-Ltd/fi-copy.git ~/Documents/repos/fi-copy
+cd ~/Documents/repos/fi-copy
+claude</code></pre>
+      If git asks you to sign in, install the GitHub CLI (<code>brew install gh</code>), run <code>gh auth login</code> once, and clone again. No Terminal at all? On the repo page on GitHub, use <b>Code → Download ZIP</b>, unzip it, and run <code>claude</code> inside that folder; you lose <code>git pull</code> and the shared register, so send your entries to Ruchika.</li>
+    <li>Type <kbd>/</kbd>. You should see <code>FiCopy</code> in the list. If not, you are in the wrong folder: it has to be the one that holds the <code>.claude/skills/FiCopy</code> folder.</li>
+  </ol>
+  <h3>Every time</h3>
+  <ol>
+    <li><code>git pull</code> first, so you have the latest rules and register.</li>
+    <li>Start <code>claude</code> in the repo folder.</li>
+    <li>Ask with <code>/FiCopy</code> and what you need, in plain words. Examples are below.</li>
+    <li>Answer its questions (at most three, offered as a) b) c)). Or say “assume the obvious” and it carries on.</li>
+    <li>Read the copy pack, copy what you need into Figma or the message tool, and leave the register entry as it is: it is already saved in <code>copy/04-touchpoint-register.md</code> as Draft with your name.</li>
+    <li>When you are done for the day, tell Claude Code: “commit and push the register changes with a message saying what you added”. It commits only the copy files, and the push is what lets everyone else <code>git pull</code> your entries.</li>
+  </ol>
+
+  <h2>Route B · A claude.ai Project</h2>
+  <ol>
+    <li>On claude.ai, open Projects and create one called <b>FiCopy</b>. One Project for the whole team is best, so everyone sees the same rules; Ruchika can share hers.</li>
+    <li>Project instructions: paste the text of <code>copy/project-instructions.md</code> (everything below the horizontal line). The file is in the <code>fi-copy</code> repo on GitHub; open it there and copy the text, or ask Ruchika for it.</li>
+    <li>Project knowledge: upload the five files <code>01-voice-and-rules.md</code>, <code>02-the-investor.md</code>, <code>03-states-and-scenarios.md</code>, <code>04-touchpoint-register.md</code>, <code>05-glossary-and-fixed-strings.md</code>.</li>
+    <li>Ask in a new chat inside the Project, the same way as route A but without the <code>/FiCopy</code> prefix. For example: “the KYC on-hold screen and the push that brings people to it, state S1”.</li>
+    <li>It replies with the copy pack and, at the end, a register entry block. Paste that block to Ruchika or into the reviewer sheet's Entries tab so it is not lost. It cannot write to the repo from the browser.</li>
+    <li>When product tells you the register changed, re-upload the new <code>04-touchpoint-register.md</code> to the Project. The other four files change rarely.</li>
+  </ol>
+
+  <h2>What to ask for</h2>
+  <p>Say what the copy is for and roughly where it sits. If you know the investor state (S0 to S12) or the screen number, say it; if not, describe the moment and FiCopy works it out.</p>
+  <div class="tbl"><table>
+    <tr><th>Job</th><th>How to ask</th></tr>
+    <tr><td>A new screen</td><td><code>/FiCopy add a screen after KYC complete that asks for notification permission</code></td></tr>
+    <tr><td>A message (push, SMS, email)</td><td><code>/FiCopy the SMS and push for “units allotted”, and what the screen it opens says, state S3</code></td></tr>
+    <tr><td>Everything in one state</td><td><code>/FiCopy copy pack for everything an investor meets in S7, instalment failed</code></td></tr>
+    <tr><td>A review of copy you already have</td><td><code>/FiCopy review this against the rules:</code> then paste the copy from Figma</td></tr>
+    <tr><td>The same moment in another channel</td><td><code>/FiCopy turn the S9 market-fall card into the email version</code></td></tr>
+    <tr><td>An RM call script</td><td><code>/FiCopy the RM script for a first-time market fall, same numbers as the S9 card</code></td></tr>
+    <tr><td>A batch, no questions</td><td><code>use the ficopy-writer agent to draft the push, SMS and email for every S7 moment</code></td></tr>
+    <tr><td>Update statuses from the sheet</td><td><code>/FiCopy update statuses from the reviewer sheet</code> (route A only)</td></tr>
+  </table></div>
+
+  <h2>What you get back</h2>
+  <ol>
+    <li><b>Where it sits.</b> One line: the investor state, how they feel now and should feel after, the research scenario, and the screens before and after.</li>
+    <li><b>The copy pack.</b> For a screen: heading, body, buttons, helper text, empty and error states, the Help answer if one is needed. For a message: trigger, channels, push (no amounts, no account numbers), SMS (under 160 characters, signed FundsIndia), email subject and body, and the screen it opens. For an RM script: the opening line, the same facts as the app, one question, the close.</li>
+    <li><b>Neighbours touched.</b> The lines on nearby screens or messages that change because of this one, with their IDs.</li>
+    <li><b>Checks.</b> Voice, numbers, channel, held words, fixed facts, anti-patterns.</li>
+    <li><b><span class="tick">[COMPLIANCE]</span> flags.</b> Any line Compliance has to clear before it ships: return figures, tax figures, recommendation wording, “unbiased”, commission wording, nomination opt-out.</li>
+    <li><b>Open questions.</b> At most three.</li>
+  </ol>
+
+  <div class="ex">
+    <div class="lab">Example · the mandate-expiry moment, state S7 (from the set-up test)</div>
+    <p><b>Push.</b> Your bank mandate expires on {expiry date} · Renew it in about 2 minutes to keep your monthly SIP running. Your money stays invested either way.</p>
+    <p><b>SMS.</b> Your FundsIndia SIP mandate expires on {expiry date}. Renew it in the app to keep the SIP running. If not, the {next SIP date} SIP is skipped, not charged. FundsIndia</p>
+    <p><b>Card on the homepage.</b> Your bank mandate expires on {expiry date} · Renew it before then to keep your SIP running. Your next instalment, ₹{amount} on {next SIP date}, needs it. If it lapses, that instalment is skipped, not charged, and your money stays invested. · Renew mandate · about 2 min · Not now</p>
+    <p><b>Neighbours touched.</b> HOME-S7 (the mandate variant now points here), SCR-106 Mandate status (“we'll message you when it is active”).</p>
+  </div>
+
+  <h2>Rules it keeps, so you don't have to</h2>
+  <ul>
+    <li>One voice: a calm, candid expert on the investor's side, talking like a person helping. First name, “your money”, no jargon without a plain gloss.</li>
+    <li>Four-part order: what happened · what it means in rupees · why · what next, or “Nothing to do”.</li>
+    <li>Rupees first, Indian format, exact dates, an as-of date on every NAV figure. No projections, ever; past results carry the as-of date and the worst period.</li>
+    <li>“Your RM” or the name, never “adviser”. “Unbiased” is allowed but always flagged. No “free advice” or “at no extra cost”.</li>
+    <li>No fake urgency, no guilt on a stopped SIP or an exit, no celebrating market highs, no cost after the click, only one information screen on a withdrawal.</li>
+    <li>Push carries no amounts or identifiers; SMS carries no sign-in link; at most two non-transactional pushes a week, quiet 9 pm to 8 am.</li>
+    <li>Fixed facts every time: ARN-69583, SEBI Reg. INZ000241638, the RM calls back within 4 business hours, Safety Net / Goal Builder / Wealth Builder, KYC “about 10 minutes, saved as you go”.</li>
+  </ul>
+  <div class="note"><b>If you disagree with a rule,</b> don't argue with the output. Tell Ruchika: the rule changes in <code>copy/01-voice-and-rules.md</code> with a date, and every entry it touches is re-checked. That is how the whole team moves together.</div>
+
+  <h2>Review and approval</h2>
+  <div class="tbl"><table>
+    <tr><th>Status</th><th>Meaning</th><th>Who sets it</th></tr>
+    <tr><td>Draft</td><td>Written by FiCopy, not yet read by a person</td><td>FiCopy</td></tr>
+    <tr><td>Reviewed</td><td>Product has read it and it stands</td><td>Product</td></tr>
+    <tr><td>Approved</td><td>Compliance has cleared every flagged line</td><td>Compliance</td></tr>
+    <tr><td>Written / Partial / To write</td><td>Seed statuses for copy that already lives in a published page or still needs writing</td><td>Set at seeding</td></tr>
+  </table></div>
+  <p>The reviewer sheet is rebuilt from the register with <code>python3 tools/copy/build_register_xlsx.py</code> and dropped into the Drive folder, where it opens as a Google Sheet. The markdown register is the source; statuses changed in the sheet are copied back by product.</p>
+
+  <h2>Where things live</h2>
+  <div class="tbl"><table>
+    <tr><th>Thing</th><th>Place</th></tr>
+    <tr><td>The rules, research, states, scenarios, glossary</td><td><code>copy/01</code> to <code>copy/05</code> in the repo; the same files as Project knowledge</td></tr>
+    <tr><td>The touchpoint register (every screen and message with its copy)</td><td><code>copy/04-touchpoint-register.md</code>; reviewer copy as a Google Sheet in the Drive folder</td></tr>
+    <tr><td>The agent</td><td><code>.claude/skills/FiCopy/SKILL.md</code> (the command) and <code>.claude/agents/ficopy-writer.md</code> (the batch worker)</td></tr>
+    <tr><td>The Project instructions</td><td><code>copy/project-instructions.md</code></td></tr>
+    <tr><td>The whole thing, on GitHub</td><td><a href="https://github.com/Wealth-India-Financial-Services-Pvt-Ltd/fi-copy">github.com/Wealth-India-Financial-Services-Pvt-Ltd/fi-copy</a> (private; organisation members can clone it or use Code → Download ZIP)</td></tr>
+    <tr><td>Copy that already ships in a page</td><td>Changed in its generator (<code>tools/notes/build_homepage_hifi.py</code>, <code>build_onboarding_comms.py</code>, in the <code>fi-onboarding</code> repo), then mirrored in the register; HTML is never hand-edited</td></tr>
+  </table></div>
+
+  <h2>Five-minute check that it works for you</h2>
+  <ol>
+    <li>Ask: <code>/FiCopy the KYC on-hold screen (SCR-029) and the push that brings people to it, state S1</code>.</li>
+    <li>Confirm the reply opens with the placement line, asks at most three questions, and then gives the pack, neighbours, checks and flags.</li>
+    <li>Open the register (or the Project's reply) and find <code>SCR-029</code> as a Draft dated today.</li>
+    <li>Judge it: sounds like a person helping; rupees first; an exact date or a placeholder; “nothing to do” where true; no “adviser”; a flag on anything Compliance must see.</li>
+    <li>Tell Ruchika what felt off. The fix goes into the rules file, not into a one-off edit.</li>
+  </ol>
+</div>

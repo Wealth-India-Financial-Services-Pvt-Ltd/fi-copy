@@ -1,0 +1,562 @@
+# Touchpoint register
+
+The single list of every place an investor reads or hears from FundsIndia | One, with the copy that exists for it, where it sits in the journey, and what sits before and after it. **FiCopy, the copy agent, reads this before writing anything and appends to it after.** Entries are grouped by surface; every entry has an ID that other entries and the agent refer to.
+
+Status values: **Written** (copy exists in a published source), **Partial** (some strings exist, the rest is to write), **To write**, **Draft** (written by the agent, not yet reviewed), **Reviewed** (product has read it), **Approved** (Compliance cleared it where needed). Each entry names its source so a reader can check the words in context.
+
+How to add an entry: copy the block shape in section 2, give it the next ID in its group (HOME-, MSG-, SCR-, RM-, HELP-, WEB-), fill *Before* and *After* with the IDs of the touchpoints the investor reaches it from and leaves it to, and set the status to Draft. Never change an Approved string without noting the date and who asked.
+
+## 1. Journey map at a glance
+
+```
+Install → Splash (SCR-001) → Welcome (SCR-002) → Mobile (SCR-008) → OTP (SCR-009, MSG-OC1.1)
+  → Email (SCR-010) → OTP (SCR-011, MSG-OC1.2) → Consent (SCR-012) → Residency (SCR-013)
+  → [NRI exit SCR-014] [Existing investor HOME-S0x]
+  → Prefilled PAN confirm (SCR-018) → [fresh KYC: V screens REG-V1..3] → Plan-first bridge (HOME-T, Draft) → Home S0 (HOME-S0)
+  → Invest now: amount, horizon → plan saved → KYC flow (SCR-017..SCR-059) → Home S1 (HOME-S1)
+  → KRA result (MSG-OC2.4/2.5/2.6/2.7) → BSE account (SCR-062..064, MSG-OC3.x) → Home S2 (HOME-S2)
+  → Payment (SCR-092..099) → Home S3 (HOME-S3) → first allotment (MSG-OC4.2) → Home S4 (HOME-S4)
+  → grows into: S5 import · S6 second plan · S10 settled (monthly story)
+  → pulled on by: S7 instalment failed · S8 needs money now · S9 market fell
+  → exits: S11 lapsed · S12 exited — each with a way back
+```
+
+Messages fire off moments in this flow, never off screens (doc 37). A push that leads to a screen is listed under MSG- with its deep-link target in *After*.
+
+## 2. Homepage by state (doc 50 hi-fi, version 30, 15 Dec 2026; copy in the journey map's four-part order)
+
+### HOME-V · Value-prop onboarding · three full-page screens
+- Surface: in-app, full page · State: V · Shown once, Skip on every screen, 10–15 s each
+- Before: SCR-018 PAN confirm (fresh KYC only) · After: HOME-T (Draft, 2026-12-16; previously HOME-S0 directly)
+- Status: Written · Source: docs/50, docs/49
+- Copy:
+  - Header: "FundsIndia | One · by FundsIndia" · "Skip"
+  - Screen 1: "Simple from day one" — "Clear next steps, explained jargon-free. We tell you what to do next, and when there is nothing to do." · "Next"
+  - Screen 2: "Expert guidance, on your terms" — "A research team picks and reviews the funds. Your RM checks your choices and calls when it matters. Every pick shows its reasoning." · "Previous" · "Next"
+  - Screen 3: "Widely trusted" — "₹30,000+ Cr managed · 17+ years · 3L+ investors. Your money goes to the fund house, never into our account." · "Get started · about 10 min" (time from the PAN check)
+  - Footer on all three: "AMFI-registered mutual fund distributor · ARN-69583 · SEBI Reg. INZ000241638"
+- Open: whether validated-KYC users see these screens with Skip or skip them entirely (user's call pending).
+
+### HOME-T · Transition: PAN details confirmed → "When do you want the money?" · S0
+- Surface: in-app, full page, shown once, tap-through · State: S0 (logged in, PAN details confirmed, no plan, KYC incomplete) · Scenario: C1 (horizon-led entry), B5 (saved progress)
+- Before: SCR-018 PAN confirm (Figma `LEvZ1UjD69MvVNe5NJ8S2t` node 16748-77513: "Verify your PAN details", PAN · full name · date of birth, consent line, "Confirm") · After: HOME-S0 with the YOUR WEALTH PLAN widget in view (Figma node 18065-25261: "Hi, Ashutosh!", Monthly SIP / One-time, amount, "When do you want the money?", three horizon cards, "Show my wealth plan"); "Explore funds first" → SCR-085 Explore; Help → HELP-sheet (callback allowed: mobile OTP has passed)
+- Status: Draft · Added: 2026-12-16 by FiCopy for product (the user) · Revised the same day: PAN-status agnostic, one version, on the user's instruction
+- Screen design: `claude.ai/artifact/QoXvDMcXQ7yf76NFQoho9Y` (16 Dec 2026; styles and PAN card icon from Figma `LEvZ1UjD69MvVNe5NJ8S2t` node 16748-77513; Figma itself refused edits: the account has no Full seat)
+- Emotion: cautious ("did that go through, what now?") → I know what comes next, and I start with what my money is for · Register: Cautious (reassuring, precise about what happens next) · Mindset most often here: first-step investor
+- What the system knows: first name (the homepage already greets by it). The copy uses nothing else.
+- Rule (user, 16 Dec 2026): the words are the same whatever the PAN check returned. The screen makes no claim about the PAN (active, verified, cleared) and none about KYC (on record, time to verify). The PAN step cares only that the PAN is active and not delisted on the AML check; a PAN that fails goes to its own screen (SCR-018 inline error, SCR-080 needs action) and never reaches this one. The KYC time ("about 10 minutes" / "a few minutes") is stated later, on the S0 button and the S1 hero, not here.
+- Copy (1-second interstitial, revised 2026-12-16 on the user's ask for one crisp version; the longer draft is kept under Previous):
+  - Heading: "Let's get started, {first name}"
+  - Line: "Your PAN details are in. Next, tell us when you want the money and we'll build your plan."
+  - Primary: "Let's go" (changed 16 Dec on the user's ask: distinct from the homepage's "Show my wealth plan"; previously "Build my wealth plan")
+  - No eyebrow, no secondary, no fine print; footer legal line only. Auto-advances to the widget after 1 second if the CTA isn't tapped; the CTA goes to the same place.
+  - Version B, chosen by the user as final on 16 Dec 2026 (version A with the CTA was removed from the design link the same day; its words stay above for the record). No CTA, 2 seconds, auto-vanish, loader bar. Status pill with a tick: "PAN details done" · Heading: "Next, a wealth plan built around when you need the money" · nothing else; no button, no body, footer legal line only. A thin bar under the content fills over 2 seconds, the content fades and the widget opens. Nothing to tap: a tap anywhere does nothing (an accidental tap must not skip the fade). Second board on the same design link.
+  - Previous (2026-12-16, same day): eyebrow "PAN DETAILS CONFIRMED" · heading "Thanks, {first name}. Let's start with what your money is for." · body "One question decides the plan we build with you: when do you want the money? Soon, in 1 to 3 years, or in 3 years and more. You'll see what the same sum became in the past, with its worst 12 months, before you choose." · primary "Build my wealth plan · about 3 min" · secondary "Explore funds first" · fine print "Nothing is invested until you confirm a plan, verify your identity and pay. You can change the horizon any time."
+  - Error state: no internet on load → SCR-005 ("keeps your place"); the confirmed PAN details are kept.
+  - Help answers for this screen (HELP-plan-first):
+    - "Why ask when I want the money first?" — "Your horizon decides which basket fits: money you need soon sits in steadier funds, money you can leave longer can carry more equity. Choosing first means your plan is saved and waiting while you verify your identity."
+    - "What did you do with my PAN?" — "We checked it against the Income Tax records. It's stored securely and used only for your KYC and your investments."
+    - "Is anything invested yet?" — "No. Nothing moves until you confirm a plan, verify your identity and pay."
+    - then "Request a callback"
+- Four-part message (compressed to two parts for a 1-second screen): what happened, "Your PAN details are in"; what next, "tell us when you want the money and we'll build your plan".
+- Neighbours changed (Draft until the generators and Figma follow):
+  - SCR-018 PAN confirm: keep "Verify your PAN details" and "Confirm". The consent sentence stays its own line, with only the brand mark corrected: "By proceeding, you allow FundsIndia | One to verify your KYC record." [COMPLIANCE: a consent sentence; any wording change needs clearing]. A separate helper under the fields: "Next: what your money is for. KYC comes after, saved as you go."
+  - HOME-S0 widget on arrival: in view; no horizon card preselected, so "When do you want the money?" is a real question (the Figma frame preselects "in 1 Year").
+  - HOME-V: if the three value-prop screens stay in the run, their position relative to this screen is Open 1; the "Get started · about 10 min" button on V3 is then the first place the KYC time appears.
+- Review notes on the landing widget (Figma node 18065-25261, for the S0 owner, not this pack): "Insta fund" is a held word (instant redemption is out of V1; the settled line is "Money back in 2 days"); percent sits above rupees, the rule is rupees first; the outcome figures carry no as-of date and no worst 12 months (SD-27) and the footnote "*above numbers are based on past returns" should be the settled "What ₹… became in the Regular plan, as of {date}. Past results, not a promise of future returns" [COMPLIANCE]; "Penalty-free exit" is a fact to confirm for the Safety Net basket, "no exit load" is the plainer form; "Wealth Buider" is a typo; "FundsIndia ONE" on SCR-018 should be the settled "FundsIndia | One".
+- Checks: one job (hand over to the widget); one primary action; same words for every PAN outcome; no status claim, no time-to-verify claim; first name, "your money"; KYC glossed as "verify your identity"; no figures, so no as-of date needed here; secondary is a clean exit to Explore; Help in the header. · Compliance: none on this screen; the SCR-018 consent sentence in the neighbours is flagged. "Which basket fits", not "we'd suggest".
+- Open: (1) where the three V screens sit, before this screen, after it, or dropped; (2) whether the horizon should instead be chosen here and land preselected (asks the question twice, so not written); (3) the eyebrow: "PAN DETAILS CONFIRMED" reports the user's own action, not a check result; drop it if even that reads as a status.
+
+### HOME-S0 · New user · first homepage
+- Surface: in-app homepage · State: S0 (logged in, no plan, KYC incomplete)
+- Before: HOME-T (Draft; previously HOME-V or SCR-018 directly) · After: plan saved → KYC flow (SCR-017) → HOME-S1; deferred deep link from an ad presets horizon and amount
+- Status: Written · Source: docs/50 (build_homepage_hifi.py)
+- Copy:
+  - Greeting: "Hi, Priya!"
+  - Invest now: "BUILD YOUR WEALTH PLAN" · "Monthly SIP / One-time" · "₹20,000 /monthly" · "When do you want the money?" · "in 1 Year · Safety Net · ₹2,14,600 · +7.3% · last 1 yr" · "1–3 Years · Goal Builder · ₹2,58,300 · +8.9% · last 3 yrs" (selected: "For a planned expense: a trip, a car, a down payment. ✦ Money back in 2 days ✦ Worst 12 months: ₹1,99,800") · "3+ Years · Wealth Builder · ₹6,74,000 · +12.9% · last 10 yrs" · footnote "What ₹2,00,000 invested once became in the Regular plan, as of 12 Dec 2026. Past results, not a promise of future returns" · "Show my wealth plan" · "Not sure which one fits? Get expert guidance ›"
+  - Trust row: "SEBI Registered · Withdraw Anytime · Trusted by 20L+ users"
+  - Import card: "Already invest elsewhere? Bring every fund you hold into one view, in about 2 minutes" · "All your funds and today's value, in one place" · "Spot overlap, missing nominees and risk" · "Import my funds" · "CAMS + KFintech via MFCentral · OTP consent · read-only"
+  - Research picks: "Picked by FundsIndia Research — Our team tracks 1,500+ funds. These made the cut this month." Groups: "Start small — Begin with ₹500 a month" · "Steady for 1–3 years — Low ups and downs, money back in 2 days" · "Long-term growth — Equity-led, for 5 years and more" (fund names and "3Y CAGR" figures are placeholders)
+  - RM card: "Ananya Rao · Your RM · 9 yrs of experience" · "Unbiased advice, suited to your goals" [COMPLIANCE: unbiased] · "Stays with you throughout your investment journey" · "Calls back within 4 business hours" · "Talk to Ananya" · "Your money goes to the fund house, never to Ananya or to us."
+  - Explore: "Explore mutual funds · View all" · "Park spare cash · Liquid · days to months" · "Steady for 1–3 years · Short duration debt" · "Save tax · ELSS · 3-yr lock-in" · "Small cap · 7+ yrs" · "Mid cap · 7+ yrs" · "Large cap · 5+ yrs"
+  - Risk profile: "Find your risk profile · 1 of 5" · "Five quick questions, about a minute. The result shapes what we suggest." · Q1 and answers (see glossary) · "Next" · "View and update your risk profile under Profile › Risk profile."
+  - Tools: "Compare funds · Plan by horizon · Tax statement"
+  - Why: "Why FundsIndia One?" · "Research you can trust — Every fund is checked by our in-house research team." · "A person to call — Your RM checks your choices and calls when it matters." · "Your money, your name — Units sit with the registrar in your name, never with us." · "Don't invest blindly. Invest with full potential on FundsIndia | One"
+  - Footer: "Made with care · AMFI-registered distributor · ARN-69583 · SEBI Reg. INZ000241638" · "17+ years of track record · ₹30,000+ Cr managed · A personal RM to guide you" · tabs "Home · Explore · Portfolio · Profile"
+- Four-part message (journey map): "₹2 lakh kept for 12 months in the under-1-year basket became ₹2,13,600 over the past year (as of 12 Dec); a 6.5% FD would have given ₹2,13,000. Past results, not a promise: its worst 12 months in five years ended at ₹1,99,800. It holds short-duration debt funds, with money back in 1 to 2 working days. Start your plan in about 3 minutes, or keep looking." [COMPLIANCE: form of past results]
+
+### HOME-S0x · Existing FundsIndia investor, blocked
+- Surface: in-app, hero only · State: S0x · Before: SCR-009 mobile OTP (legacy lookup) · After: the FundsIndia app, or HELP-callback
+- Status: Draft (revised 2026-12-16 by FiCopy for product: the user asked for a crisper version; previously Written from docs/50, docs/49, the user's copy of 15 Dec)
+- Screen design: `claude.ai/artifact/QoXvDMcXQ7yf76NFQoho9Y`, third board (16 Dec 2026)
+- Emotion: surprised, a flicker of worry ("where's my money?") → nothing is lost, I know where to go · Register: Cautious
+- Copy:
+  - Heading: "You're already with us, {first name}"
+  - Body: "Everything you've invested is right where it was, in the FundsIndia app. Pick up where you left off."
+  - Primary: "Open the FundsIndia app" (opens the app, or the store listing if it isn't installed) · Secondary: "Questions? Request a callback" → HELP-callback
+  - Footer legal line. Nothing else on the screen.
+  - Previous (2026-12-15, docs/50): "Good to see you again, Priya" · "You already have an account with FundsIndia, and we value having you with us. Your investments are safe and secure, and you can see and manage them any time in the FundsIndia app." · "Go to FundsIndia" · "Have questions? Request a callback"
+- Rule: no fund count, no dates (the new app cannot see the legacy book). No browsing, no baskets. "Safe" dropped from the body (held word; "right where it was" says the same without the promise).
+- Neighbours: docs/50 (`tools/notes/build_homepage_hifi.py`, frame s0x) and copy/05 still carry the previous text until this is approved.
+
+### HOME-S1 · Signed up, plan saved, KYC incomplete
+- Surface: in-app homepage · State: S1 · Before: plan saved from HOME-S0; any KYC step; KRA hold (MSG-OC2.6) · After: SCR-017.. KYC flow; HOME-S2 on KYC complete
+- Status: Written · Source: docs/50
+- Copy:
+  - Hero: "A few steps away from investing" · "About 10 minutes, saved as you go. Your plan is ready and waits for you." · plan box "Your plan · ₹2,00,000 · one-time · 1–3 Years · Goal Builder · Money back by Dec 2027 · Edit · Became, past 3 yrs ₹2,58,300 +8.9% · last 3 yrs · Worst 12 months ₹1,99,800 · past results, not a promise" · "Complete KYC"
+  - Trust row · "Where your money goes" (three lines) · "Learn · See all": "Why we need PAN, Aadhaar, bank · 3 points" · "Is my money safe? · 2-min read" · "How we pick funds · 5 cards"
+  - Sent-back variant (journey map): "Your PAN name has a middle initial your Aadhaar doesn't. Fix it in 2 steps, or we'll call you."
+  - Four-part message: "Your KYC is 2 steps from done and your ₹2 lakh trip plan is saved. About 4 more minutes, then you can invest. The KRA needs your bank confirmed and your signature before it confirms you. Finish now, or we'll remind you once tomorrow."
+- Rules: no KYC step pills; validated KYC says "a few minutes"; one reminder (MSG-OC2.1), never a sequence; "Remind me once tomorrow" button removed 15 Dec.
+
+### HOME-S2 · KYC complete, not invested
+- Surface: in-app homepage · State: S2 · Before: MSG-OC3.2 ready to invest; HOME-S1 · After: SCR-096 payment; HOME-S3; RM callback (HELP-callback)
+- Status: Written · Source: docs/50
+- Copy: "You're verified. Complete your payment to start." · steps "KYC verified ✓ · Account ready ✓ · Payment" · "Your plan is saved: ₹2,00,000 once, money back by Dec 2027. Pay by UPI or net banking; units at today's NAV if paid before 2 pm." · "Complete payment" · "Check my choice first" · plan card "Your plan · Amount ₹2,00,000 · one-time · Money back by Dec 2027 · 1–3 years · Goal Builder · Became, past 3 yrs ₹2,58,300 · Worst 12 months ₹1,99,800 · Change plan" · RM card "Check my choice · Your RM — Ananya looks at the plan with you before you commit. She calls back within 4 business hours. · Request a call" · Explore shelf
+- Four-part message: "You're verified (12 Dec) and your plan is ready: ₹2 lakh, money back by Dec 2027. The same sum in this basket became ₹2,13,600 over the past year; its worst 12 months ended at ₹1,99,800. It holds short-duration debt funds chosen for small falls. Invest now, or ask us to check your choice first."
+- Rules: no invest-now widget again; no trust strip; no strategy baskets; cut-off time "2 pm" is a placeholder for the BSE cut-off.
+
+### HOME-S3 · First order in flight
+- Surface: in-app homepage · State: S3 · Before: SCR-098 payment success · After: MSG-OC4.2 welcome on allotment; HOME-S4
+- Status: Written · Source: docs/50
+- Copy: "₹2,00,000 reached the fund house on 12 Dec" · ladder "Paid ✓ · With the fund house · Units · Tue 16 Dec" · "Units at the 12 Dec NAV show in your account by Tuesday, 16 Dec. Nothing to do." · "View order" · plan card "Your plan · 1–3 years — ₹2,00,000 invested, once. Units show once allotted. Your first plan. Ananya, your RM, will call before Friday." · Where your money goes · Learn "Reading your portfolio · explainer" · "Why a monthly SIP · 4 cards"
+- Four-part message: "₹2,00,000 reached the fund house on 12 Dec. Units at the 12 Dec NAV show in your account by Tuesday, 16 Dec. The fund house allots once the exchange confirms your payment. Nothing to do."
+- Rules: nothing called done before allotment; each step dated; push and SMS at each step deep-link to the ladder (transaction PRD).
+
+### HOME-S4 · Invested, first plan running (P1)
+- Surface: in-app homepage · State: S4 · Before: HOME-S3, MSG-OC4.2 · After: HOME-S5 (import), HOME-S6, HOME-S7, HOME-S9, HOME-S10
+- Status: Written · Source: docs/50
+- Copy: plan card "Your plan · 3+ years — ₹30,000 invested · next SIP ₹15,000 on 5 Apr — Up ₹2,100 since you started in January · as of 5 Mar — Second SIP done. Both instalments bought units at lower prices than your first. Nothing to do. — View portfolio" · RM card "Your RM · Ananya Rao · Checks your choices · Reviews with you twice a year · Handles changes to your account · Request a call" · import card "See all your funds in one place — Performance, overlap and risk across everything you hold, in 2 minutes" + two benefits + "Import" · "Plan the next horizon — Your first plan is running. The next horizon is open when you are." bundles (3Y returns figures are placeholders, [COMPLIANCE]) · Learn "Reading your portfolio" · "When markets fall · 2-min read" · "Tax on funds · 3-min read"
+- Four-part message: "Second SIP done: ₹15,000 added to your plan. Up ₹2,100 since you started in January (as of 5 Mar). Both instalments bought units at lower prices than your first. Nothing to do; Ananya, your RM, will call before Friday."
+- Rules: never today's change as the hero; one next-horizon card a month at most; one job per visit.
+
+### HOME-S5 · Imported, outside funds in
+- Surface: in-app homepage · State: S5 · Before: SCR-124/125 import result · After: review with RM; SCR-125 mobile fix (SRN); bundles
+- Status: Written · Source: docs/50
+- Copy: "Everything you hold · 3 things to check" · "₹6,40,000 · as of 5 Mar · 2 folios missing: they hold an old mobile number" · rows "FundsIndia | One ₹2,30,000 · Imported · CAMS, KFintech ₹4,10,000 · Direct plans, kept as Direct ₹1,20,000" · "View portfolio" · "Things to check": "Two funds hold the same 30 stocks — ₹1.8 lakh doing one job · review or move" · "One folio has no nominee — The registrar's record governs · how to fix" · "2 folios missing — Old mobile number · fix in 2 minutes, tracked by SRN" · "Each one ends in a step: review with your RM, move it, fix it, or dismiss." · "Review the 3 things" · RM "Ananya sees the same portfolio, view only. The review is on the calendar twice a year. · Review with Ananya" · plan card "Up ₹13,000 since you started · as of 5 Mar" · "Move into a bundle — Each move shows exit load and tax in rupees before you confirm"
+- Four-part message: "All 7 of your funds are in: ₹6.4 lakh as of 5 Mar. Two folios are missing because they hold an old mobile number. Two funds hold the same 30 stocks, so ₹1.8 lakh is doing one job. Both are large-cap funds tracking the same index. Review with Ananya, or fix the mobile number in 2 minutes."
+- Rules: a partial import is its own outcome, never an error; Direct stays Direct; the badge counts open actions, never promotions.
+
+### HOME-S6 · Multi-horizon, second plan
+- Surface: in-app homepage · State: S6 · Before: HOME-S4/S5 · After: invest-now preset → SCR-096 payment (KYC done); HOME-S10
+- Status: Written · Source: docs/50
+- Copy: import card (S4 wording) · "Your horizons": "Under 1 year · Safety Net — ₹2,13,000 invested · money back by Dec 2027 — Running" · "1–3 years · Goal Builder — Nothing here yet · ₹3 lakh FD sits outside — Open" · "3+ years · Wealth Builder — After the 1–3 years plan — Later" · "Plan the next horizon" · invest-now "PLAN YOUR NEXT HORIZON" … "See my plan" · "Check it with Ananya first ›" · plan card "Your plan · 1–3 years — ₹2,13,000 today · money back by Dec 2027 — Taken care of. Nothing to do." · RM "Check my choice — Ananya sees the ladder and the gap. · Request a call"
+- Four-part message: "Your first plan is funded: ₹2.1 lakh, ready for Dec 2027. Your 3+ years horizon has nothing in it yet; a ₹3 lakh FD sits beside it. Money for 3 or more years can carry more equity than the trip could. Plan it in about 3 minutes, or leave it for now."
+- Rules: a rung opens only after the one below is funded or consciously skipped; risk re-scored from KYC without re-asking.
+
+### HOME-S7 · Instalment failed, mandate lapsed
+- Surface: in-app homepage · State: S7 · Before: SIP debit failure (transaction PRD message); MSG-mandate-expiry · After: SCR-110 pay now / skip; SCR-104r renew mandate (mandate variant); RM call on a second failure
+- Status: Written · Source: docs/50 · Mandate variant expanded 2026-12-16 by copy agent (set-up test), see HOME-S7m
+- Copy: "This month's ₹15,000 SIP didn't go through" · "On 5 Mar. Your plan hasn't changed; it is one instalment behind. The bank reported insufficient balance and may charge a bounce fee." · "Pay it now" · "Skip this month" · plan card "₹30,000 invested · one instalment behind · Up ₹2,100 since you started · as of 5 Mar" · RM "Talk to Ananya — Reduce the SIP instead of stopping · Nothing changes unless you say so · Request a call" · Learn "Why a monthly SIP" · "Is my money safe?"
+- Mandate variant: the full card is HOME-S7m. Its heading and first line keep the settled string: "Your bank mandate expires on {expiry date}. Renew it before then to keep your SIP running."
+  - Previous (2026-12-16, docs/50): "Your bank mandate expires on 5 Apr. Renew it before then to keep your SIP running."
+- Rules: no blame; never "Stop" as the second option; a pause before a stop.
+
+### HOME-S7m · Mandate expiring · S7 (mandate variant of the fix card)
+- Surface: in-app card, hero of HOME-S7 · State: S7 · Scenario: H2 (mandate expired, warn before the next SIP date); C8 (the limit line)
+- Before: MSG-mandate-expiry (push, SMS, email deep-link here); HOME-S4 / HOME-S10 plan card · After: SCR-104r renew; "Not now" stays here; HELP-callback via the S7 RM card
+- Status: Draft · Added: 2026-12-16 by copy agent (set-up test)
+- Emotion: unaware, then mildly worried about charges → fixed, no harm done · Register: Committed (routine), with tenet 6 making the date a real deadline · Mindset most often here: busy accumulator ("look after this so I don't have to think about it")
+- Assumptions: the system knows {expiry date}, {next SIP date}, {amount}, {horizon} and the bank; the card shows while expiry is before the next debit and the mandate is not yet renewed; once the new mandate is active the investor leaves S7. An expired mandate means the bank is never asked for the money, so no bounce fee applies (to confirm in the transaction PRD).
+- Copy:
+  - Tag: "Needs a fix · by {expiry date}"
+  - Heading: "Your bank mandate expires on {expiry date}"
+  - Body: "Renew it before then to keep your SIP running. Your next instalment, ₹{amount} on {next SIP date}, needs it. If it lapses, that instalment is skipped, not charged, and your money stays invested."
+  - Primary: "Renew mandate · about 2 min" · Secondary: "Not now"
+  - Helper under the actions: "We'll remind you once, 3 days before {expiry date}."
+  - Plan card line (replaces "one instalment behind"): "₹{invested} invested · next SIP ₹{amount} on {next SIP date} · mandate expires {expiry date} — Up ₹{gain} since you started · as of {date}"
+  - RM card: unchanged S7 strings ("Reduce the SIP instead of stopping · Nothing changes unless you say so · Request a call")
+  - Pending state of the same card (after SCR-105, before the bank confirms): "Your new mandate is with {bank name} — Approved on {date}. Your bank confirms it within {activation time}. Nothing to do."
+- Four-part message: "Your bank mandate expires on {expiry date}. Your ₹{amount} SIP due on {next SIP date} needs it; without it, that instalment is skipped, not charged, and your money stays invested. A mandate runs for a fixed period and ends on its own. Renew it in about 2 minutes, or not now."
+- Checks: date exact; rupees first; "mandate" glossed as autopay on the screen it opens (SCR-104r), not here (heading reuses the settled string); no countdown, no guilt; secondary is "Not now", never "Stop"; one job on the page. · Compliance: none on the card.
+- Open: whether "renew before {expiry date}" is early enough when the bank takes {activation time} to confirm an eNACH mandate; if not, the system should show a renew-by date earlier than the expiry date and the heading reads "Renew your bank mandate by {renew by}".
+
+### HOME-S8 · Needs money now · the one information screen
+- Surface: in-app, information screen reached from the portfolio or plan card (not a homepage) · State: S8 · Before: SCR-112/113 redeem · After: SCR-115 step-up verification → SCR-116; or Talk to Ananya
+- Status: Written · Source: docs/50
+- Copy: "Withdraw ₹1,00,000" · "Choose where it comes from. The cost and the date are shown before you confirm." · "Safety Net pot · under 1 year — ₹2,14,600 available · past exit-load period — ₹0 exit load · ≈₹600 tax — In your bank by Wed, 18 Mar" · "Wealth Builder plan · 3+ years — ₹32,100 invested — ₹1,400 exit load · ≈₹300 tax — Locks in a ₹900 loss" · "Taking it from the Safety Net pot keeps your SIP running." · "Confirm ₹1,00,000 from the Safety Net pot" · "Talk to Ananya first ›" · Where your money goes
+- Four-part message: "₹1 lakh from your Safety Net pot reaches your bank by Wednesday, 18 Mar. It costs ₹0 exit load and about ₹600 in tax; taking it from the Wealth Builder plan instead would cost ₹1,400. The pot's units are past their exit-load period. Confirm, or talk to Ananya first."
+- Rules: exactly one information screen, then no friction. [COMPLIANCE: tax figures]
+
+### HOME-S9 · Market fell, first real drop
+- Surface: in-app homepage, Information & announcements · State: S9 · Before: a market fall (push: market-fall card) · After: "See why" past falls; SCR-112 redeem via HOME-S8; RM call
+- Status: Written · Source: docs/50 v30
+- Copy: section "Information & announcements — What happened, and why. Nothing here needs an action." · card "Markets fell this month · Update" · "−8% market · −3.4% yours · 21 Mar · −₹11,000 on ₹3.2 lakh" · "Two-thirds of your money is in debt funds for the trip, which did not fall. Your SIP bought 6% more units this month." · "Nothing to do. Ananya will call if that changes." · "See why · Past falls and recoveries" · plan card "Up ₹1,400 since you started in January · as of 21 Mar" · RM "Calls first-time-drop and high-risk investors this week · One screen, then no friction, if you still want to withdraw · Talk to Ananya" · Learn "When markets fall · 2-min read"
+- Four-part message: "Markets fell 8% this month; your portfolio fell 3.4% as of 21 Mar, which is ₹11,000 on ₹3.2 lakh. Two-thirds of your money is in debt funds for the trip, which did not fall, and your SIP bought 6% more units this month. Nothing to do; Ananya will call if that changes."
+- Rules: words fell, rose, recovered; past falls as history, never prediction; rupees first; never a red number alone.
+
+### HOME-S10 · Settled, nothing new
+- Surface: in-app homepage · State: S10 · Before: HOME-S4/S6 · After: monthly story (MSG-monthly, email + in-app); step-up (SCR-102 variant)
+- Status: Written · Source: docs/50 v30
+- Copy: plan card "₹90,000 invested · next SIP ₹15,000 on 5 Apr — Up ₹4,800 since you started in January · as of 31 Mar — View portfolio" · "Information & announcements" · card "Your March story · Monthly — Markets · you: +1.8% · +2.1% — What we reviewed: 1 fund after a manager change: hold — Your RM: No call needed this month — To do: Nothing — Read the full story" · "Grow your plan — Step up your SIP by 10% a year; you can turn it off any time. — Add a step-up" · Learn "The week in markets · weekly" · "Tax on funds"
+- Monthly story (journey map): "March: markets rose 1.8%, your portfolio rose 2.1%. Next SIP on 5 Apr. We reviewed one of your funds after a manager change: hold. Nothing to do."
+- Rules: step-up offered once from month 6; the RM review card (next review date, a question to bring) is post-MVP; otherwise silence.
+
+### HOME-S11 · Lapsed, SIPs stopped
+- Surface: in-app homepage · State: S11 · Before: SCR-111 cancel SIP, or a pause · After: restart (SCR-102); one goal-linked message a quarter (MSG-quarterly)
+- Status: Written · Source: docs/50
+- Copy: "Your SIP has been paused since June" · "The ₹1,40,000 in your plan is still invested. Restart at any amount, even ₹500 a month." · "Restart at any amount" · "Nothing to do for now" · plan card "₹1,40,000 invested · paused since June — Up ₹9,200 since you started · as of 30 Sep" · RM "No questions asked · Reduce, or restart on a different date · Talk to Ananya"
+- Four-part message: "Your plan has been paused since June; the ₹1.4 lakh in it is still invested. Restart at any amount, even ₹500 a month. Restart, or nothing to do."
+- Rules: no guilt; reason optional.
+
+### HOME-S12 · Exited, zero balance
+- Surface: in-app homepage · State: S12 · Before: SCR-116 redemption placed · After: statements; optional reason; a restart begins at KYC complete
+- Status: Written · Source: docs/50
+- Copy: "Done. ₹2,13,000 reaches your bank by Friday, 20 Mar." · ladder "Redeemed ✓ · With the registrar · In your bank · Fri 20 Mar" · "Exit load ₹0; about ₹900 of tax to declare, in your capital-gains statement. The units were held over a year. Nothing to do." · "Download statements" · "Tell us why (optional)" · Where your money goes · "WHENEVER YOU'RE READY · YOUR NEXT PLAN" invest-now · "Start again, any time"
+- Rules: reason after confirmation, optional; value-first content twice a year at most. [COMPLIANCE: tax line]
+
+### HOME-PM1 · Post-MVP · Goal-based cards — named goal, % funded, progress bar. Not on MVP screens (15 Dec 2026). Copy kept in docs/50 post-MVP section.
+### HOME-PM2 · Post-MVP · RM review card (S10) — "Next review: September · Ask her: should the step-up rise with my raise?" Not on MVP screens.
+
+## 3. Messages (doc 37 communications catalogue, 28 Oct 2026, plus the moments the homepage states name)
+
+Each message: trigger · channels · the SMS · the email subject and body · push text (lock-screen safe, no amounts) · deep link. The full text of OC1–OC4 is in `tools/notes/build_onboarding_comms.py` and docs/37; the lines below are the SMS so neighbours can be checked at a glance.
+
+| ID | Moment | Channels | SMS (DLT, signed FundsIndia) | Deep link / After | Status |
+|---|---|---|---|---|---|
+| MSG-OC1.1 | Mobile verification code; re-entry before an MPIN | SMS only | {code} is your FundsIndia OTP to {purpose}. Valid for {validity} mins. Do not share it with anyone. {app_signature_hash} | SCR-009 | Written |
+| MSG-OC1.2 | Email verification code | Email only | subject "Your FundsIndia verification code"; "Did not ask for this? Ignore this email — nothing changes until the code is entered." | SCR-011 | Written |
+| MSG-OC1.4 | MPIN reset, new-phone sign-in | SMS + email, separate codes | generic OTP template; email warns "Someone may be trying to get into your account" | SCR-071/073 | Written |
+| MSG-OC2.1 | KYC unfinished reminder, once at 24 h (push), once at 72 h (SMS + email), then never | Push → SMS, email | Your FundsIndia KYC is {percent}% done. Finish it in a few minutes in the app — we have saved your progress. | HOME-S1 | Written |
+| MSG-OC2.4 | KYC submitted (no-record only) | SMS, email, push | Your KYC is submitted. The KRA usually verifies it in 2 working days — we will message you then. | SCR-060 | Written |
+| MSG-OC2.5 | KYC verified — one step left (BSE confirm) | SMS, email, push | Your KYC is verified. One last step: confirm your account with BSE in the app. It takes a minute. | SCR-063 | Written |
+| MSG-OC2.6 | KYC on hold or rejected | SMS, email, push | Your KYC needs a correction: {plain reason}. Fix it in the app and we will resubmit. | SCR-029/030, HOME-S1 sent-back | Written; never "rejected" in a subject |
+| MSG-OC2.7 | KYC taking longer (optional) | SMS, email, push | Your KYC is taking longer than usual at the KRA. Nothing is needed from you — we are following it up. | SCR-060 | Written, optional |
+| MSG-OC3.1 | Confirm your account with BSE reminder, 24 h / 72 h | Push → SMS, email | One step left before you can invest: confirm your account with BSE in the FundsIndia app. | SCR-063 | Written |
+| MSG-OC3.2 | Ready to invest | SMS, email, push | Your FundsIndia account is ready. You can now invest in mutual funds through the app. (email carries the Regular-plan commission disclosure) | HOME-S2 | Written [COMPLIANCE] |
+| MSG-OC3.3 | Account registration needs a correction | SMS, email, push | Your account registration needs a correction: {plain reason}. Fix it in the app — your KYC is not affected. | SCR-062 | Written |
+| MSG-OC3.4 | Account registration refused | SMS, email, push | We could not register your account with BSE. Our team will call you within {1 working day}. Ref {case reference}. | call | Written |
+| MSG-OC4.1 | Ready but not invested, 7 days, once (promotional) | Push, email; SMS with consent | Your FundsIndia account is ready and waiting. Start with a SIP from Rs {minimum} a month in the app. | HOME-S2 | Written [COMPLIANCE] |
+| MSG-OC4.2 | Welcome — first investment allotted | Email first; push, SMS alert | Welcome aboard. Your first investment of Rs {amount} in {scheme} is done. | HOME-S4 | Written; must not double with the transaction PRD's allotment message |
+| MSG-order-status | Each order step: paid, sent, allotted (S3) | Push, SMS | Transaction PRD owns these | HOME-S3 ladder | Owned elsewhere |
+| MSG-sip-failed | SIP instalment failed (S7) | Push, SMS, email | Transaction PRD owns; the screen copy is HOME-S7 | HOME-S7 | To align |
+| MSG-mandate-expiry | Mandate expiring before the next debit (S7); full pack in the block below | Push, SMS, email; one push reminder 3 days before expiry | Your FundsIndia SIP mandate expires on {expiry date}. Renew it in the app to keep the SIP running. If not, the {next SIP date} SIP is skipped, not charged. FundsIndia | SCR-104r, HOME-S7m | Draft (2026-12-16) |
+| MSG-mandate-renewed | New mandate active after a renewal (S7 → S4 / S10) | Push, SMS | Transaction PRD owns; it must exist because SCR-106 promises "we'll message you when it's active" | HOME-S4 / HOME-S10 | To align |
+| MSG-market-fall | Sharp fall, first drop (S9) | Push (counts against the two-a-week cap: it is not a transaction confirmation), in-app card | Push: "Markets fell this month. Here's what it means for your plan, and what we're doing." (no amounts) | HOME-S9 | Draft |
+| MSG-monthly | The monthly story, same day each month (S10) | In-app first, then email | Email subject "Your {month} story" | HOME-S10 | Draft |
+| MSG-quarterly | One goal-linked message a quarter, lapsed (S11) | Push or email | "Your plan has been paused since {month}. Restart at any amount, even ₹500 a month." | HOME-S11 | Draft |
+| MSG-redeemed | Redemption placed and paid out (S12) | SMS, email, push | Transaction PRD owns; the screen copy is HOME-S12 | HOME-S12 | Owned elsewhere |
+
+### MSG-mandate-expiry · Mandate expiring before the next debit · S7
+- Surface: push + SMS + email at the moment; one push reminder · State: S7 · Scenario: H2
+- Before: HOME-S4 or HOME-S10 (plan running); the moment is "expiry date is before the next SIP date and no new mandate exists" · After: SCR-104r (push and email deep-link, behind the MPIN); HOME-S7m
+- Status: Draft · Added: 2026-12-16 by copy agent (set-up test)
+  - Previous (2026-12-16, register seed): Push, email · "Your bank mandate expires on {date}. Renew it before then to keep your SIP running."
+- Emotion: unaware → fixed, no harm done · Register: Committed (routine); a real deadline, so it goes out in one go (tenet 6)
+- Assumptions: fires once when the system first sees the expiry falling before the next debit (we assume about 10 days ahead; the transaction PRD sets the lead time). One reminder, push only, 3 days before {expiry date}, only if not renewed; then silence. The push counts against the two-a-week cap and keeps quiet hours. The SMS is transactional (status change) and carries no link. If the date passes unrenewed, the skipped instalment is the transaction PRD's message and the S7 card.
+- Copy:
+  - Push (first notice): title "Your bank mandate expires on {expiry date}" · body "Renew it in about 2 minutes to keep your monthly SIP running. Your money stays invested either way." · deep link SCR-104r
+  - Push (one reminder, 3 days before expiry): title "Renew your bank mandate by {expiry date}" · body "Without it, the {next SIP date} SIP is skipped, not charged. Your plan stays as it is." · deep link SCR-104r
+  - SMS (DLT, transactional, 150 characters with two 6-character dates): "Your FundsIndia SIP mandate expires on {expiry date}. Renew it in the app to keep the SIP running. If not, the {next SIP date} SIP is skipped, not charged. FundsIndia"
+  - Email subject: "Your SIP bank mandate expires on {expiry date}"
+  - Email body:
+    "Hi {first name},
+    The bank mandate behind your monthly SIP, the autopay that moves ₹{amount} into your {horizon} plan on the {SIP day} of each month, expires on {expiry date}. Your next instalment is due on {next SIP date}.
+    Unless the mandate is renewed before {expiry date}, that instalment is skipped. It is not a failed payment: your bank is not asked for the money, nothing is charged, and the ₹{invested} already in your plan stays invested.
+    A bank mandate runs for a fixed period and ends on its own. It can't be extended, only set up again.
+    Renew it in the app in about 2 minutes. You approve a new mandate in your bank or UPI app, the same way as the first time. Your SIP amount, date and funds don't change, and we only debit your SIP amount.
+    [Renew mandate]
+    Want to change the amount first, or talk it through? Ananya, your RM, calls back within 4 business hours. [Request a callback]
+    AMFI-registered mutual fund distributor · ARN-69583 · SEBI Reg. INZ000241638"
+- Checks: push carries a date, no amount, no identifier; SMS under 160, signed FundsIndia, no link; subject says what happened; email in the four-part order with rupees first; "mandate" glossed as autopay the first time; "about 2 minutes" is an honest time (assumed); no countdown, no "only N days left"; same facts and dates as HOME-S7m and SCR-104r. · Compliance: none; "nothing is charged" is a product fact to confirm, not a Compliance line.
+- Open: the lead time before expiry (assumed about 10 days); whether the reminder should instead key off a renew-by date that allows for the bank's eNACH confirmation time.
+
+Silent moments (nothing is sent): wrong OTP, wrong MPIN, invalid PAN; KYC validated at the PAN step; DigiLocker fetched, liveness passed, bank verified on the spot; e-Sign completed; MPIN set; KYC Registered re-KYC; existing investor blocked; no-Aadhaar exit; nominee chosen or declined; bank verified; ELOG failure on BSE's page.
+
+Others send their own messages (do not duplicate, but warn the investor where doc 37 says so): UIDAI (Aadhaar OTPs), the e-Sign provider, the investor's bank (₹1 penny-drop credit), CVL KRA, CERSAI (the KIN), BSE (ELOG and nomination OTPs), CAMS / KFintech (welcome, folio, statements).
+
+## 4. RM scripts and Help
+
+| ID | Touchpoint | What exists | Status |
+|---|---|---|---|
+| RM-callback | Callback within 4 business hours; confirm a specific time | "Ananya will call you at 6:30 pm today." (G8) | Draft |
+| RM-first-intro | First RM introduction at the first transaction (G1) | "Meet Ananya, your RM. She checks your choices, reviews with you twice a year, and calls when markets move sharply." · held: "not on commission" (SD-24) | Draft |
+| RM-market-fall | E1 call to first-time-drop and high-risk investors | To write with the Head of Advisory (Experience plan next step 5) | To write |
+| RM-withdraw-in-fall | I2 call offer | To write | To write |
+| RM-job-loss | F4 pause, not stop | To write | To write |
+| RM-after-call | G3 summary in the app after every call | "From your call with Ananya today: we'll move ₹50,000 to debt; you'll add a nominee." | Draft |
+| HELP-sheet | Help node on every screen: answers for where you are, then Request a callback; before mobile OTP, answers only | doc 29, doc 47 F0–F5 | Partial |
+| HELP-faq | 27 seed FAQs linked to journey ids | doc 47 | Partial |
+| HELP-callback | "Callback requested — Ananya will call back within 4 business hours" | SCR-134 | Written |
+
+## 5. Web and legal pages
+
+| ID | Page | What exists | Status |
+|---|---|---|---|
+| WEB-S0 | Public web homepage (doc 31 S0) | Hero, how we pick funds in three lines, how we earn in one, SEBI and AMFI numbers | Partial |
+| WEB-delete | Delete your FundsIndia One account page (doc 48) | Full copy written: how to ask, what happens, SIPs first, KYC record stays with the KRA | Written |
+| LEGAL-L1..L6 | Legal hub, policy reader, updated-terms acceptance, consents, grievance ladder (SCORES, ODR), distributor disclosures (doc 47) | Structure and placeholders; legal text pending | Partial |
+
+## 6. App screens (MVP-Design-Screens.xlsx, 137 screens)
+
+The screen inventory with a copy status and a pointer to where the words, or the scenario to write from, live. HyperVerge SDK screens are built by HyperVerge; we own the theme and the copy. External screens belong to another app or page; we write only the hand-off around them.
+
+#### 01 App entry and system
+
+| ID | Screen | What it shows | Built in | Copy status | Copy source / scenario |
+|---|---|---|---|---|---|
+| SCR-001 | Splash | Brand mark, "by FundsIndia" endorsement | Our app | Partial | V screens (REG V-1..3 footer line) |
+| SCR-002 | Welcome | What the app does, Sign up / Log in | Our app | Partial | doc 31 S0; A1 |
+| SCR-003 | Notification permission | Why we ask, Allow / Not now (Android 13+) | Our app | Partial | doc 37 open point 6: ask with a reason the investor cares about |
+| SCR-004 | Force update | Blocking prompt when the build is below minimum version | Our app | To write |  |
+| SCR-005 | No internet | Retry; keeps the user's place | Our app | To write |  |
+| SCR-006 | Service unavailable | Maintenance or kill switch on a path; what still works | Our app | To write |  |
+| SCR-007 | Generic error | Something went wrong; retry and help | Our app | To write |  |
+
+#### 02 Sign-up and contact verification
+
+| ID | Screen | What it shows | Built in | Copy status | Copy source / scenario |
+|---|---|---|---|---|---|
+| SCR-008 | Mobile number | Entry, consent to terms and privacy, invalid number state | Our app | Partial | B1 |
+| SCR-009 | Mobile OTP | Autofill, resend timer, wrong / expired code, too many attempts | Our app | Written | MSG OC1.1 |
+| SCR-010 | Email | Typed email; Google option only if C6 is cleared | Our app | Partial | doc 29 C6 |
+| SCR-011 | Email OTP | Resend, wrong / expired code, change email | Our app | Written | MSG OC1.2 |
+| SCR-012 | Data consent | Purpose-wise consent: service, tracking, marketing | Our app | Partial | B10; L4 consents |
+| SCR-013 | Residency question | Resident Indian or NRI, asked before PAN | Our app | Partial | K1 |
+| SCR-014 | NRI exit | We can't open an NRI account here yet; ticket raised to an RM | Our app | Partial | K1 — exit + ticket to one RM |
+| SCR-015 | Existing investor redirect | You already invest with FundsIndia; open or install the FundsIndia app | Our app | Written | HOME-S0x |
+| SCR-016 | Check unavailable | Existing-investor check is down; degraded-mode message | Our app | To write |  |
+
+#### 03 KYC — identity and KRA (HyperVerge)
+
+| ID | Screen | What it shows | Built in | Copy status | Copy source / scenario |
+|---|---|---|---|---|---|
+| SCR-017 | KYC intro | What you'll need: PAN, Aadhaar-linked mobile, bank; time it takes | Our app | Partial | doc 29: explain before asking; 'about 10 minutes, saved as you go' |
+| SCR-018 | PAN entry | PAN field, immutability warning as field subtext, invalid PAN | HV SDK (themed) | Partial | PAN immutability as field subtext |
+| SCR-019 | Checking KRA | Loader while KRA search runs | HV SDK (themed) | To write |  |
+| SCR-020 | Confirm KRA details | Validated: read-back of name, DOB, address from the KRA | HV SDK (themed) | To write |  |
+| SCR-021 | Address upgrade explainer | Registered: why an Aadhaar address check is needed | HV SDK (themed) | To write |  |
+| SCR-022 | Aadhaar explainer | No record: what DigiLocker will share and why | HV SDK (themed) | To write |  |
+| SCR-023 | DigiLocker consent and fetch | DigiLocker web view under our credentials | External | To write |  |
+| SCR-024 | DigiLocker outcome | Consent declined, fetch failed, Aadhaar not linked | HV SDK (themed) | To write |  |
+| SCR-025 | Selfie instructions | Lighting, face in frame; camera permission | HV SDK (themed) | To write |  |
+| SCR-026 | Selfie capture | Passive liveness capture | HV SDK (themed) | To write |  |
+| SCR-027 | Selfie retry | Liveness or face match failed; retry count | HV SDK (themed) | To write |  |
+| SCR-028 | No Aadhaar exit | Can't complete without Aadhaar for now; what next | Our app | To write |  |
+| SCR-029 | KYC on hold | Reason we're allowed to show, how to fix, help | Our app | Partial | B4; MSG OC2.6 |
+| SCR-030 | KYC rejected | Reason, re-submit path, help | Our app | Partial | B4; MSG OC2.6 |
+| SCR-031 | Technical pending | Couldn't confirm yet; we'll retry, nothing lost | Our app | Partial | MSG OC2.7 ('nothing lost') |
+
+#### 04 Bank verification (HyperVerge)
+
+| ID | Screen | What it shows | Built in | Copy status | Copy source / scenario |
+|---|---|---|---|---|---|
+| SCR-032 | Bank choice | Verify with UPI (recommended) or enter details | HV SDK (themed) | To write |  |
+| SCR-033 | UPI app hand-off | Pick UPI app; ₹1 debit and refund explained | External | Partial | '₹1 debit and refund' explained |
+| SCR-034 | Manual bank entry | Account number, confirm, IFSC search | HV SDK (themed) | To write |  |
+| SCR-035 | Bank confirmation | Read-back: bank, holder name, account, IFSC, name match | HV SDK (themed) | To write |  |
+| SCR-036 | Name mismatch — under review | Name didn't match; sent for review; what happens next | Our app | Partial | B8 |
+| SCR-037 | Bank verification failed | Retry or try another account | HV SDK (themed) | Partial | B8 |
+
+#### 05 Nominee (HyperVerge)
+
+| ID | Screen | What it shows | Built in | Copy status | Copy source / scenario |
+|---|---|---|---|---|---|
+| SCR-038 | Nominee choice | Add nominees or opt out — no default | HV SDK (themed) | Partial | B9 — no default |
+| SCR-039 | Add nominee | Name, relationship, DOB, share %; add another | HV SDK (themed) | To write |  |
+| SCR-040 | Minor nominee guardian | Guardian details when nominee is a minor | HV SDK (themed) | To write |  |
+| SCR-041 | Opt-out declaration | SEBI text; I confirm I don't want to nominate | HV SDK (themed) | Partial | B9 [COMPLIANCE] |
+| SCR-042 | Nominee OTP | OTP to confirm nominees or opt-out | HV SDK (themed) | To write |  |
+
+#### 06 About you and declarations (HyperVerge)
+
+| ID | Screen | What it shows | Built in | Copy status | Copy source / scenario |
+|---|---|---|---|---|---|
+| SCR-043 | About you | Gender, marital status, father's name | HV SDK (themed) | To write |  |
+| SCR-044 | Occupation and income | Nine occupations, six income slabs | HV SDK (themed) | To write |  |
+| SCR-045 | Tax residency and PEP | FATCA, PEP three-way choice, disability; nothing pre-ticked | HV SDK (themed) | To write |  |
+
+#### 07 Investor profile questionnaire
+
+| ID | Screen | What it shows | Built in | Copy status | Copy source / scenario |
+|---|---|---|---|---|---|
+| SCR-046 | Questionnaire intro | Five quick questions; why we ask | Our app | Written | QUEST intro |
+| SCR-047 | Q1 Investing experience | How long have you been investing? | Our app | Written | QUEST Q1 |
+| SCR-048 | Q2 Horizon | When might you need this money back? | Our app | Written | QUEST Q2 |
+| SCR-049 | Q3 Reaction to a fall | Your investment falls 20%. What would you do? | Our app | Written | QUEST Q3 |
+| SCR-050 | Q4 Comparing funds | How you compare funds before investing | Our app | Written | QUEST Q4 |
+| SCR-051 | Q5 Hot tip | A fund went up 40% last year. What do you do? | Our app | Written | QUEST Q5 |
+| SCR-052 | Your profile result | Risk tier and personality type; what it means | Our app | Written | QUEST result |
+
+#### 08 Signature, e-Sign and submission
+
+| ID | Screen | What it shows | Built in | Copy status | Copy source / scenario |
+|---|---|---|---|---|---|
+| SCR-053 | Signature options | Upload a photo of your signature (draw option behind a switch, K8) | HV SDK (themed) | To write |  |
+| SCR-054 | Signature photo capture and crop | Sign on white paper, capture, crop, confirm | HV SDK (themed) | To write |  |
+| SCR-055 | Draw signature | On-screen pad — only if CVL accepts it | HV SDK (themed) | To write |  |
+| SCR-056 | KYC form preview | The full KYC PDF before signing | HV SDK (themed) | To write |  |
+| SCR-057 | Aadhaar e-Sign | e-Sign provider page; Aadhaar OTP | External | To write |  |
+| SCR-058 | e-Sign failed or cancelled | Back to the step; nothing submitted | HV SDK (themed) | To write |  |
+| SCR-059 | KYC submitted | Submitted to the KRA; 2–3 working days; what happens next | Our app | Written | MSG OC2.4 |
+
+#### 09 KYC status and BSE account
+
+| ID | Screen | What it shows | Built in | Copy status | Copy source / scenario |
+|---|---|---|---|---|---|
+| SCR-060 | KYC under review | Status tracker while the KRA validates | Our app | Partial | doc 29 'KYC under review' before/after |
+| SCR-061 | KYC complete | You're verified; next: set your MPIN | Our app | Written | MSG OC2.5 |
+| SCR-062 | Setting up your investment account | BSE account being created | Our app | To write |  |
+| SCR-063 | Authenticate your account | BSE link sent by SMS / email; open and approve; 10-minute window | Our app | Written | MSG OC3.1 |
+| SCR-064 | Account ready | KYC, bank, nominee done; Explore funds | Our app | Written | MSG OC3.2 |
+
+#### 10 App access and security
+
+| ID | Screen | What it shows | Built in | Copy status | Copy source / scenario |
+|---|---|---|---|---|---|
+| SCR-065 | Set MPIN | Create a 4-digit MPIN (after KYC only) | Our app | To write |  |
+| SCR-066 | Confirm MPIN | Re-enter; mismatch state | Our app | To write |  |
+| SCR-067 | Enable biometric | Use fingerprint / face to unlock | Our app | To write |  |
+| SCR-068 | Unlock — MPIN | Cold start, 60 s idle, return from background | Our app | To write |  |
+| SCR-069 | Unlock — biometric prompt | System prompt with MPIN fallback | Our app | To write |  |
+| SCR-070 | Log in with OTP (before KYC) | Returning user before KYC is complete | Our app | To write |  |
+| SCR-071 | Forgot MPIN | Reset via OTP to mobile and email | Our app | To write |  |
+| SCR-072 | MPIN locked | Too many attempts; how to reset | Our app | To write |  |
+| SCR-073 | New device verification | OTP to mobile and email on a new phone | Our app | To write |  |
+| SCR-074 | 24-hour hold notice | Sensitive actions paused after MPIN reset / new phone | Our app | To write |  |
+
+#### 11 Homepage
+
+| ID | Screen | What it shows | Built in | Copy status | Copy source / scenario |
+|---|---|---|---|---|---|
+| SCR-075 | Home — S0 Visitor | Not signed up: value, explore, sign up | Our app | Written | HOME-S0 (doc 50) |
+| SCR-076 | Home — S1 Signed up, KYC not started | Start KYC card | Our app | Written | HOME-S1 |
+| SCR-077 | Home — S2 KYC in progress | Resume at the saved step | Our app | Written | HOME-S1 |
+| SCR-078 | Home — S3 KYC under review | Reassurance while the KRA works | Our app | Written | HOME-S1 (KYC is one state) |
+| SCR-079 | Home — S3b UCC pending | Investment account being set up / authenticate | Our app | Partial | MSG OC3.1 |
+| SCR-080 | Home — S4 Needs action | The fix: Aadhaar upgrade, on hold, rejected | Our app | Written | HOME-S1 sent-back variant |
+| SCR-081 | Home — S5 Ready to invest | Buy buttons on, first-investment prompts | Our app | Written | HOME-S2 |
+| SCR-082 | Home — S6 First order in flight | Order tracker on top | Our app | Written | HOME-S3 |
+| SCR-083 | Home — S7 Investor | Portfolio snapshot, SIPs, what's next | Our app | Written | HOME-S4..S12 |
+| SCR-084 | Start here library | 13 help topics, ordered per persona | Our app | Partial | doc 29 E2 Knowledge Center |
+
+#### 12 Discovery
+
+| ID | Screen | What it shows | Built in | Copy status | Copy source / scenario |
+|---|---|---|---|---|---|
+| SCR-085 | Explore | Explore mutual funds collections | Our app | To write |  |
+| SCR-086 | Explore — a category | Funds in one collection | Our app | To write |  |
+| SCR-087 | Search | Search, recent searches, no results | Our app | To write |  |
+| SCR-088 | Filters and sort | Basic filters and sort | Our app | To write |  |
+| SCR-089 | Fund page | Regular-plan disclosure, commission link, SID/SAI/KIM, riskometer, buy callout by state | Our app | Partial | CoC 4(f) disclosure; buy callout by state (doc 29) |
+| SCR-090 | Riskometer mismatch warning | Fund riskier than your profile — warning, never a block | Our app | Partial | B7 |
+| SCR-091 | Who can invest here | Eligibility explained per state | Our app | To write |  |
+
+#### 13 Purchase and payment
+
+| ID | Screen | What it shows | Built in | Copy status | Copy source / scenario |
+|---|---|---|---|---|---|
+| SCR-092 | Invest — choose one-time or SIP | Entry from fund page | Our app | To write |  |
+| SCR-093 | One-time amount | Amount, minimum, cut-off and NAV note | Our app | To write |  |
+| SCR-094 | Order review | Fund, amount, bank, disclosures, consent | Our app | To write |  |
+| SCR-095 | Order OTP / 2FA consent | Confirm the order | Our app | To write |  |
+| SCR-096 | Payment method | Net banking / UPI from the verified bank only | Our app | To write |  |
+| SCR-097 | Payment hand-off | Bank or UPI app | External | To write |  |
+| SCR-098 | Payment success | Order placed; expected NAV date | Our app | Partial | C6; HOME-S3 |
+| SCR-099 | Payment failed / pending | Retry, pending reconciliation, money-back note | Our app | Partial | C7; doc 29 'no money left your account' |
+| SCR-100 | Order status | Placed → paid → sent → NAV → allotted | Our app | Partial | HOME-S3 ladder |
+| SCR-101 | Orders list | All orders with status filter | Our app | To write |  |
+
+#### 14 SIP and mandate
+
+| ID | Screen | What it shows | Built in | Copy status | Copy source / scenario |
+|---|---|---|---|---|---|
+| SCR-102 | SIP amount and date | Amount, date, frequency, minimums from BSE SIP master | Our app | To write |  |
+| SCR-103 | SIP review | Summary, mandate needed, consent | Our app | To write |  |
+| SCR-104 | Mandate set-up | eNACH or UPI Autopay; limit explained | Our app | Partial; renew variant Draft (SCR-104r, section 6a) | C8; H2 |
+| SCR-105 | Mandate authorisation | Bank / UPI app authorisation | External | To write; hand-off line in SCR-104r | SCR-104r helper |
+| SCR-106 | Mandate status | Pending, active, rejected | Our app | Partial; renew-variant lines Draft (section 6a) | SCR-104r → SCR-106 |
+| SCR-107 | SIP confirmed | First instalment date | Our app | Partial | D1 |
+| SCR-108 | My SIPs | Active SIPs list, next instalment | Our app | To write |  |
+| SCR-109 | SIP detail | Instalment history, failed debits | Our app | To write |  |
+| SCR-110 | Pause / skip SIP | Skip next instalment or pause | Our app | Partial | I7; S7 'Skip this month' |
+| SCR-111 | Cancel SIP | Confirm cancellation | Our app | Partial | I7 — pause offered once, then stop immediately |
+
+#### 15 Redemption
+
+| ID | Screen | What it shows | Built in | Copy status | Copy source / scenario |
+|---|---|---|---|---|---|
+| SCR-112 | Redeem — choose holding | Folio, scheme, units and value available | Our app | To write |  |
+| SCR-113 | Redeem amount | All / partial by amount; exit load and tax note | Our app | Written | I4; HOME-S8 |
+| SCR-114 | Redemption review | Pre-redemption summary; payout bank | Our app | Written | HOME-S8 (the one information screen) |
+| SCR-115 | Step-up verification | MPIN + OTP before redeeming | Our app | To write |  |
+| SCR-116 | Redemption placed | Expected payout date | Our app | Written | I3; HOME-S12 |
+| SCR-117 | Redemption status | Placed → processed → paid out; failure state | Our app | Partial | I6 |
+
+#### 16 Portfolio and import
+
+| ID | Screen | What it shows | Built in | Copy status | Copy source / scenario |
+|---|---|---|---|---|---|
+| SCR-118 | Portfolio overview | Value, invested, returns; FundsIndia vs external | Our app | Written | HOME-S5 wealth card |
+| SCR-119 | Holding detail | Folio, units, NAV, plan as held, SIPs on it | Our app | To write |  |
+| SCR-120 | Folio nominee note | Registrar's folio nominee governs | Our app | Partial | folio nominee governs |
+| SCR-121 | Import intro and consent | Why import, what MFCentral shares | Our app | Written | A4, B10; import card strings |
+| SCR-122 | Import OTP | MFCentral consent OTP | Our app | To write |  |
+| SCR-123 | Importing | Fetching from CAMS and KFintech | Our app | To write |  |
+| SCR-124 | Import result — complete | Holdings found, source tagged | Our app | To write |  |
+| SCR-125 | Import result — partial | Some folios missing; why (mobile split); how to fix | Our app | Partial | K10; HOME-S5 'old mobile number' |
+| SCR-126 | Import result — none found | No holdings — not a failure | Our app | Partial | 'not a failure' |
+| SCR-127 | Portfolio empty | Before first investment | Our app | To write |  |
+
+#### 17 Profile, help and notifications
+
+| ID | Screen | What it shows | Built in | Copy status | Copy source / scenario |
+|---|---|---|---|---|---|
+| SCR-128 | Profile | Name, PAN (masked), contact, KYC status, risk profile | Our app | Partial | risk profile line |
+| SCR-129 | Bank details | Verified bank (view only in MVP) | Our app | To write |  |
+| SCR-130 | Nominee details | View; folio nominee note | Our app | To write |  |
+| SCR-131 | Security settings | Change MPIN, biometric, devices, log out | Our app | To write |  |
+| SCR-132 | Retake profile questionnaire | Entry to the five questions | Our app | To write |  |
+| SCR-133 | Help sheet | Answers then Request a callback; email and helpline | Our app | Partial | doc 29 Help sheet; G8 |
+| SCR-134 | Callback requested | Ticket raised; RM calls back within 4 business hours | Our app | Partial | 'within 4 business hours' |
+| SCR-135 | Notifications inbox | Status and reminder messages | Our app | To write |  |
+| SCR-136 | Legal and disclosures | Terms, privacy, grievance (SCORES / ODR), ARN, entity | Our app | Partial | doc 47 L1–L6 |
+| SCR-137 | Log out | Confirm | Our app | To write |  |
+
+## 6a. Screen copy packs
+
+Full copy for screens in section 6 once written. Each pack keeps the screen's SCR- ID; a variant of a screen takes a letter suffix (SCR-104r is the renew variant of SCR-104).
+
+### SCR-104r · Mandate set-up — renew variant · S7
+- Surface: in-app screen, behind the MPIN · State: S7 · Scenario: H2, C8
+- Before: MSG-mandate-expiry (push or email deep link); HOME-S7m "Renew mandate" · After: SCR-105 (bank or UPI app, external) → SCR-106; "Not now" → HOME-S7m
+- Status: Draft · Added: 2026-12-16 by copy agent (set-up test)
+- Emotion: mildly put out (admin) → done, nothing else to think about · Register: Committed (routine)
+- Assumptions: renewal is a new eNACH or UPI Autopay mandate approved in the investor's bank or UPI app (SCR-105); the old mandate lapses on its own and needs no cancellation; the app links the SIP to the new mandate with no further step from the investor; "about 2 minutes" is the time to approve, not the bank's confirmation time ({activation time} is the transaction PRD's number; UPI Autopay assumed usually same day); the mandate limit is the one from first set-up ({mandate limit}).
+- Copy:
+  - Header: "Renew your bank mandate" · Help
+  - Heading: "Renew your bank mandate by {expiry date}"
+  - Lead: "It's the autopay behind your ₹{amount} monthly SIP in your {horizon} plan. A mandate runs for a fixed period and can't be extended, so you set it up again, the same way as the first time. About 2 minutes."
+  - Read-back: "Bank · {bank name} ····{last 4}" · "SIP · ₹{amount} on the {SIP day} of every month" · "Next instalment · {next SIP date}" · "Mandate limit · ₹{mandate limit}" with subtext "The limit lets future step-ups run without a new mandate. We only debit your SIP amount."
+  - Choice: "How do you want to approve it?" · "UPI Autopay — Approve in your UPI app. Usually active the same day." · "Net banking or debit card (eNACH) — Approve on your bank's page. Your bank confirms within {activation time}."
+  - Primary: "Renew mandate" · Secondary: "Not now"
+  - Helper (the SCR-105 hand-off line): "You'll go to {bank or UPI app} to approve, then come back here. We check the status for you."
+  - Fine print: "Your current mandate ends on its own on {expiry date}; there's nothing to cancel. Renewing doesn't change your SIP amount, date or funds." · [COMPLIANCE] "Your SIP continues in Regular plans, on which we earn a commission — {link to commission disclosure}."
+  - Empty state (SIP stopped since the message was sent): "This SIP has been stopped, so there's no mandate to renew. Start a SIP any time." → SCR-102
+  - Error states: hand-off failed — "Your bank's page didn't open. Try again, or approve with UPI Autopay instead." · cancelled or declined at SCR-105 — "The mandate wasn't approved. Nothing has changed: your current mandate runs until {expiry date}. Try again, or pick the other way." · already renewed — "Your new mandate is already set up. Nothing to do."
+  - Help answers for this screen (HELP-mandate-renew): "What happens if I don't renew?" — "Your {next SIP date} instalment is skipped, not charged, and your money stays invested. Renew any time: your SIP picks up from the first date after the new mandate is active. If several instalments in a row are missed, the fund house may stop the SIP; we'd message you before that." · "Why can't it just be extended?" — "A bank mandate is an approval you give your bank for a fixed period. Banks don't extend them, so the app sets up a new one with the same limit." · then "Request a callback"
+- Checks: one primary action; "mandate" glossed as autopay in the lead; rupees first, exact dates; honest times ("about 2 minutes", {activation time}); no cost hidden (there is none; nothing is charged); "Not now" is a clean exit; same numbers as the card and the message. · Compliance: the Regular-plan commission line, because a renewal keeps an investment running (CoC 4(f)); Compliance to say whether a renewal counts as inviting an investment, in which case the line stays, or not, in which case it goes. Also: "the fund house may stop the SIP" in the Help answer is a claim about a third party's rule; confirm the number of missed instalments with the transaction PRD before it ships.
+- Open: whether "by {expiry date}" is early enough given the bank's eNACH confirmation time (see HOME-S7m); whether UPI Autopay is live on BSE for the December cohort, else the choice collapses to eNACH only.
+
+### SCR-106 · Mandate status — lines that change for a renewal · S7
+- Surface: in-app screen · State: S7 (pending, rejected) → S4 / S10 (active) · Scenario: H2
+- Before: SCR-105 · After: HOME-S7m (pending, rejected); HOME-S4 / HOME-S10 (active); HELP-callback
+- Status: Draft (renew-variant lines only; first-set-up lines still To write) · Added: 2026-12-16 by copy agent (set-up test)
+- Emotion: "did it work?" → nothing to do · Register: Committed (routine); Frustrated row for the rejected state (accountable, specific)
+- Copy:
+  - Pending: heading "Your new mandate is with {bank name}" · body "Approved on {date}. Your bank confirms it within {activation time}. Your SIP on {next SIP date} uses it once it's active. Nothing to do; we'll message you when it's active." · primary "Back to home"
+  - Active: heading "Mandate renewed" · body "Your ₹{amount} SIP runs on {next SIP date} as planned. Nothing to do." · primary "Back to home"
+  - Rejected: heading "Your bank declined the mandate" · body "{plain reason}. Nothing has changed: your current mandate runs until {expiry date}. Try again, or approve with UPI Autopay instead." · primary "Try again" · secondary "Request a callback"
+  - Pending past the next SIP date: heading "Still waiting for {bank name}" · body "Your bank hasn't confirmed the mandate yet, so the {next SIP date} instalment was skipped, not charged. Your SIP continues from {following SIP date} once it's active. Nothing to do."
+- Checks: outcome first; exact dates; rupees first; the "we'll message you" promise needs MSG-mandate-renewed (transaction PRD) to exist; no blame in the rejected state; the decline reason is the bank's, in plain words. · Compliance: none.
+- Open: the exact {plain reason} set the bank or BSE returns for a declined mandate; whether a skipped instalment during a pending renewal counts towards the fund house's missed-instalment limit.
+
+## 7. Change log
+
+| Date | Entry | Change | By |
+|---|---|---|---|
+| 2026-12-16 | all | Register seeded from docs/37, docs/43, docs/47, docs/48, docs/50 v30, the journey map and MVP-Design-Screens.xlsx | copy agent set-up |
+| 2026-12-16 | HOME-S0x | Crisper block screen for the existing investor: three lines, no "safe", CTA "Open the FundsIndia app"; third board on the transition design link; previous text kept | FiCopy for product |
+| 2026-12-16 | HOME-T (version B) | No-CTA version of the transition: "PAN details done" pill, one value-prop heading, 2-second loader bar, auto-advance; second board on the design link | FiCopy for product |
+| 2026-12-16 | HOME-T, HOME-V, HOME-S0, SCR-018 (neighbour line), journey line | Transition between PAN confirm and the S0 wealth-plan widget: one PAN-status-agnostic version (revised from five variants on the user's instruction), Help answers, neighbour lines on SCR-018 and the S0 widget; review notes on the Figma landing frame | FiCopy for product |
+| 2026-12-16 | MSG-mandate-expiry, MSG-mandate-renewed, HOME-S7, HOME-S7m, SCR-104r, SCR-106 | Mandate-expiry copy pack for S7: push, reminder push, SMS, email, the S7 card (mandate variant), the renew screen and its Help answers, the mandate-status lines; HOME-S7's mandate variant now points at HOME-S7m (previous text kept); section 6a added for screen copy packs; MSG-mandate-renewed added as a neighbour the transaction PRD owns | copy agent (set-up test) |
