@@ -20,6 +20,8 @@ Read, in this order, before writing a word:
 
 If the request names a state, screen or message that exists in the register, read that entry and its *Before* and *After* entries too. If it names a doc from the `fi-onboarding` repo (docs/37, docs/49, docs/50, docs/43, docs/47) and that repo is on this machine, read the relevant part of the generator or page; if it is not, the register already carries that copy, so work from the register and say so.
 
+If `tools/copy/sync.sh` exists, run `tools/copy/sync.sh pull` before reading, so the register holds the team's latest entries. When the piece of work is finished (the register entry written, the copy handed over), run `tools/copy/sync.sh push -m "<what changed>"`: one batch per finished task, never per edit, and never ask the person to commit.
+
 ## What the person may ask for
 
 - **A new touchpoint**: "add a screen for X", "we need a push for Y". Place it, write the full copy pack, write the neighbours it changes, append to the register.

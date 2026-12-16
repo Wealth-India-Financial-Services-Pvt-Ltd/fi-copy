@@ -38,7 +38,7 @@ Format: id · scenario · investor mindset · our move · sample line (illustrat
 - **A3** Arrives via RM, IFA or friend · trust borrowed · carry the referrer's context; name the RM · "Ananya from FundsIndia invited you. She'll be your point of contact."
 - **A4** Switcher with a portfolio elsewhere · "Why move? What will I lose?" · free portfolio review via import before any ask to switch · "See what we'd change in your current portfolio. You don't have to move anything." · note: import copy should say "review" as well; review without KYC is a product ask, not settled.
 - **A5** Arrives after a market headline · FOMO or fear · context first; never amplify · "Markets moved 3% today. Here's what that means for someone investing for 5+ years."
-- **A6** Existing FundsIndia customer on the new app · "Where's my money?" · **MVP: blocked at sign-up (S0x)**; the new app cannot see the legacy book, so no fund counts · "Good to see you again, Priya. You already have an account with FundsIndia…".
+- **A6** Existing FundsIndia customer on the new app · "Where's my money?" · **MVP: blocked at sign-up (S0x)**; the new app cannot see the legacy book, so no fund counts · "Welcome, Priya. Everything you've invested is right where it was, in the FundsIndia app. Pick up where you left off." (product, 16 Dec 2026).
 
 ### B. Onboarding and KYC — reassuring and precise; every step says why we ask and how long is left
 - **B1** Phone and OTP sign-up · "Will they spam me?" · minimum fields; say what we'll send · "We'll only message you about your money. No promotions unless you ask."

@@ -155,7 +155,8 @@ if [ -n "$MIRROR_DIR" ]; then
     if [ -f "$B" ] && same "$M" "$B"; then say "home changed  → mirror  $hp"; put "$H" "$M"; continue; fi
     if [ -f "$B" ] && same "$H" "$B"; then say "mirror changed → home   $mp"; put "$M" "$H"; continue; fi
     # both changed (or no base): try a clean three-way merge
-    if [ -f "$B" ] && git merge-file -p "$M" "$B" "$H" > "$TMP/merged" 2>/dev/null; then
+    UNION=""; [ "$hp" = copy/04-touchpoint-register.md ] && UNION="--union"
+    if [ -f "$B" ] && git merge-file $UNION -p "$M" "$B" "$H" > "$TMP/merged" 2>/dev/null; then
       say "both changed, merged cleanly        $hp"
       put "$TMP/merged" "$H"; put "$TMP/merged" "$M"
     else
@@ -168,7 +169,7 @@ fi
 
 # ---------- the xlsx is a view of the register: rebuild when the register moved ----------
 if [ "$DRY" = 0 ]; then
-  if ! git diff --quiet HEAD -- copy/04-touchpoint-register.md || [ "$PREV_HEAD" != "$(git rev-parse HEAD)" ]; then
+  if ! git diff --quiet HEAD -- copy/04-touchpoint-register.md; then
     python3 tools/copy/build_register_xlsx.py >/dev/null 2>&1 || say "warning: xlsx rebuild failed (openpyxl missing?); shipping without it"
   fi
   if [ -n "$MIRROR_DIR" ] && ! same "$HOME_DIR/$XLSX" "$MIRROR_DIR/$XLSX" 2>/dev/null; then
@@ -178,6 +179,9 @@ fi
 
 # ---------- anything to ship? ----------
 PENDING="$(git status --porcelain)"
+if [ "$DRY" = 1 ] && [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main 2>/dev/null || git rev-parse HEAD)" ]; then
+  say "GitHub main is ahead of this clone; run tools/copy/sync.sh pull"
+fi
 if [ -z "$PENDING" ]; then
   [ "$DRY" = 0 ] && git rev-parse HEAD > "$BASE_FILE"
   if [ "$PREV_HEAD" != "$(git rev-parse HEAD)" ]; then say "pulled team changes into fi-copy and the mirror; nothing of ours to ship"
@@ -192,7 +196,11 @@ if [ "$MODE" != push ] || [ "$DRY" = 1 ]; then
 fi
 
 # ---------- secret and privacy scan on what is about to be committed (the repo is public) ----------
-git add -A
+git add -u
+for pair in $PAIRS; do p="${pair%%:*}"; [ -e "$p" ] && git add -- "$p"; done
+[ -e "$XLSX" ] && git add -- "$XLSX"
+STRAY="$(git status --porcelain | grep '^??' || true)"
+[ -n "$STRAY" ] && say "not shipping unmapped new files (add them by hand if they belong):" && say "$STRAY"
 ADDED="$(git diff --cached | grep '^+' | grep -v '^+++' || true)"
 SCAN="$(printf '%s\n' "$ADDED" | grep -nE \
   'BEGIN [A-Z ]*PRIVATE KEY|AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,}|xox[baprs]-[A-Za-z0-9-]{10,}|eyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{10,}|(api[_-]?key|client[_-]?secret|password|passwd|secret|token)[[:space:]]*[:=][[:space:]]*["'"'"']?[A-Za-z0-9/+_-]{12,}|(docs|drive)\.google\.com/[^ )>"]*[A-Za-z0-9_-]{25,}|(^|[^A-Za-z0-9_-])1[A-Za-z0-9_-]{32,43}([^A-Za-z0-9_-]|$)|(^|[^A-Z])[A-Z]{5}[0-9]{4}[A-Z]([^A-Z]|$)' \

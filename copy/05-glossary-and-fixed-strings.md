@@ -84,7 +84,7 @@ Import card
 - Benefits: "All your funds and today's value, in one place" · "Spot overlap, missing nominees and risk" · CTA "Import my funds" / "Import" · fine print "CAMS + KFintech via MFCentral · OTP consent · read-only"
 
 Existing investor (S0x)
-- "Good to see you again, Priya" · "You already have an account with FundsIndia, and we value having you with us. Your investments are safe and secure, and you can see and manage them any time in the FundsIndia app." · "Go to FundsIndia" · "Have questions? Request a callback"
+- "Welcome, {first name}" · "Everything you've invested is right where it was, in the FundsIndia app. Pick up where you left off." · "Go to FundsIndia" · "Have questions? Request a callback" (heading and body set by product 16 Dec 2026; CTA wording still open, see HOME-S0x)
 
 KYC incomplete (S1)
 - "A few steps away from investing" · "About 10 minutes, saved as you go. Your plan is ready and waits for you." · plan box "Your plan ₹2,00,000 · one-time · 1–3 Years · Goal Builder · Money back by Dec 2027 · Edit · Became, past 3 yrs ₹2,58,300 +8.9% · Worst 12 months ₹1,99,800 past results, not a promise" · CTA "Complete KYC"
