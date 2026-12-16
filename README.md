@@ -32,7 +32,7 @@ The same steps, with screenshots-level detail, are in `docs/team-guide.html` (op
 
 **Every time**
 
-1. `git pull`, so you have the latest rules and register.
+1. `git pull` (or `tools/copy/sync.sh pull`), so you have the latest rules and register.
 2. `claude` in this folder.
 3. Ask with `/FiCopy` and what you need, in plain words:
 
@@ -47,7 +47,7 @@ The same steps, with screenshots-level detail, are in `docs/team-guide.html` (op
    For a batch with no questions: `use the ficopy-writer agent to draft the push, SMS and email for every S7 moment`.
 4. Answer its questions (at most three, offered as a) b) c)), or say "assume the obvious".
 5. Use the copy. The register entry is already saved in `copy/04-touchpoint-register.md` as Draft with your name.
-6. End of day: tell Claude Code "commit the register changes, push them, open a pull request and merge it". It commits only the copy files. The company GitHub does not allow pushing straight to `main`, so every change lands through a pull request; no reviewer is needed, so it merges at once, and that is what lets everyone else pull your entries. It also insists on signed commits: if the push is refused with "Commits must have verified signatures", ask Claude Code to "set up SSH commit signing for this repo and register the key on GitHub", or just send the entry to Ruchika and carry on.
+6. When a piece of work is done, Claude Code ships it on its own: it runs `tools/copy/sync.sh push`, which commits only the copy files, opens a pull request and merges it at once (the company GitHub does not allow pushing straight to `main`, and no reviewer is needed). That is what lets everyone else pull your entries. You can also run it yourself from Terminal, once per batch of work rather than per edit. It insists on signed commits: if it reports "Commits must have verified signatures", ask Claude Code to "set up SSH commit signing for this repo and register the key on GitHub", or just send the entry to Ruchika and carry on; the commit waits on a local branch and ships next time.
 
 ## Route B · A claude.ai Project
 
