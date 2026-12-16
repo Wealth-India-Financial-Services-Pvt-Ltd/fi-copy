@@ -78,7 +78,7 @@ claude</code></pre>
     <li>Ask with <code>/FiCopy</code> and what you need, in plain words. Examples are below.</li>
     <li>Answer its questions (at most three, offered as a) b) c)). Or say “assume the obvious” and it carries on.</li>
     <li>Read the copy pack, copy what you need into Figma or the message tool, and leave the register entry as it is: it is already saved in <code>copy/04-touchpoint-register.md</code> as Draft with your name.</li>
-    <li>When you are done for the day, tell Claude Code: “commit and push the register changes with a message saying what you added”. It commits only the copy files, and the push is what lets everyone else <code>git pull</code> your entries.</li>
+    <li>When you are done for the day, tell Claude Code: “commit the register changes, push them, open a pull request and merge it”. It commits only the copy files. The company GitHub does not allow pushing straight to <code>main</code>, so every change lands through a pull request; no reviewer is needed, so it merges at once, and that is what lets everyone else <code>git pull</code> your entries. It also insists on signed commits: if the push is refused with “Commits must have verified signatures”, ask Claude Code to “set up SSH commit signing for this repo and register the key on GitHub”, or just send the entry to Ruchika and carry on.</li>
   </ol>
 
   <h2>Route B · A claude.ai Project</h2>
