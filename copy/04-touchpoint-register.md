@@ -127,8 +127,9 @@ Messages fire off moments in this flow, never off screens (doc 37). A push that 
 
 ### HOME-S4 · Invested, first plan running (P1)
 - Surface: in-app homepage · State: S4 · Before: HOME-S3, MSG-OC4.2 · After: HOME-S5 (import), HOME-S6, HOME-S7, HOME-S9, HOME-S10
-- Status: Written · Source: docs/50
-- Copy: plan card "Your plan · 3+ years — ₹30,000 invested · next SIP ₹15,000 on 5 Apr — Up ₹2,100 since you started in January · as of 5 Mar — Second SIP done. Both instalments bought units at lower prices than your first. Nothing to do. — View portfolio" · RM card "Your RM · Ananya Rao · Checks your choices · Reviews with you twice a year · Handles changes to your account · Request a call" · import card "See all your funds in one place — Performance, overlap and risk across everything you hold, in 2 minutes" + two benefits + "Import" · "Plan the next horizon — Your first plan is running. The next horizon is open when you are." bundles (3Y returns figures are placeholders, [COMPLIANCE]) · Learn "Reading your portfolio" · "When markets fall · 2-min read" · "Tax on funds · 3-min read"
+- Status: Written · Source: docs/50 (next-horizon block revised 2026-12-17 by product's comment on docs/50)
+- Copy: plan card "Your plan · 3+ years — ₹30,000 invested · next SIP ₹15,000 on 5 Apr — Up ₹2,100 since you started in January · as of 5 Mar — Second SIP done. Both instalments bought units at lower prices than your first. Nothing to do. — View portfolio" · RM card "Your RM · Ananya Rao · Checks your choices · Reviews with you twice a year · Handles changes to your account · Request a call" · import card "See all your funds in one place — Performance, overlap and risk across everything you hold, in 2 minutes" + two benefits + "Import" · horizons widget (the S0 tenure widget, same rows and past results, with a status on each row): eyebrow "YOUR HORIZONS" · "₹10,000 /monthly" · "Your 3+ years plan is running. The next horizon is open when you are." · rows "in 1 Year · Safety Net · Open" · "1–3 Years · Goal Builder · Open · suggested next" (pre-selected) · "3+ Years · Wealth Builder · Running · ₹30,000 since Jan" (ticked) · fine print as S0 [COMPLIANCE: form of past results] · "Plan the next horizon" · "Check it with Ananya first ›" · Learn "Reading your portfolio" · "When markets fall · 2-min read" · "Tax on funds · 3-min read"
+  - Previous (2026-12-15, docs/50): "Plan the next horizon — Your first plan is running. The next horizon is open when you are." with two bundle cards (All Weather, Wealth Builder; 3Y returns placeholders). Replaced because bundle cards were a second idiom beside the tenure widget; one widget everywhere (product, 17 Dec 2026).
 - Four-part message: "Second SIP done: ₹15,000 added to your plan. Up ₹2,100 since you started in January (as of 5 Mar). Both instalments bought units at lower prices than your first. Nothing to do; Ananya, your RM, will call before Friday."
 - Rules: never today's change as the hero; one next-horizon card a month at most; one job per visit.
 
@@ -287,7 +288,103 @@ Others send their own messages (do not duplicate, but warn the investor where do
 |---|---|---|---|
 | WEB-S0 | Public web homepage (doc 31 S0) | Hero, how we pick funds in three lines, how we earn in one, SEBI and AMFI numbers | Partial |
 | WEB-delete | Delete your FundsIndia One account page (doc 48) | Full copy written: how to ask, what happens, SIPs first, KYC record stays with the KRA | Written |
+| WEB-playstore | Google Play store listing for the first Android submission: short description, full description, About blurb, risk disclaimer | Full pack in the block below; working text in the Claude Doc `claude.ai/artifact/4kPFH9Dx2SAqMqzrxYwErM` | Draft (2026-12-17) |
 | LEGAL-L1..L6 | Legal hub, policy reader, updated-terms acceptance, consents, grievance ladder (SCORES, ODR), distributor disclosures (doc 47) | Structure and placeholders; legal text pending | Partial |
+
+### WEB-playstore · Google Play store listing · before install (ahead of V)
+- Surface: Google Play listing (short description, 80 characters; full description, 4,000 characters, shown under "About this app"; a short About blurb for the in-app About screen and the website) · State: before install, ahead of V · Scenario: A1 (first open, "another app that wants to sell me funds?"), A6 (existing FundsIndia investor)
+- Before: an ad, a friend's link, a Play search; HOME-S0x if "Go to FundsIndia" ever opens a store page · After: install → SCR-001 splash → SCR-002 welcome → SCR-008 mobile
+- Status: Draft · Added: 2026-12-17 by FiCopy for product (the user); a review of the listing text product wrote and edited in the Claude Doc on 7–8 Dec 2026
+- Working text: Claude Doc `claude.ai/artifact/4kPFH9Dx2SAqMqzrxYwErM`. The fixes below sit there as 16 suggestions for product to accept or reject one by one; the doc is the text of record until they are decided.
+- Emotion: curious, sceptical of being sold to → this is for me, experts are behind it, and I know what the app does · Register: Curious (welcoming, brief, no pressure) · Mindset most often here: first-step investor; the salaried investor with near-term money in FDs
+- Scope of the listed build (product, doc comments 7–8 Dec 2026): one-time investment only, SIP left out of the listing "for now"; opening rewritten warmer on product's ask; a line added for the investor who picks their own funds.
+- Copy (the doc's text with the suggested fixes applied; 3,488 of 4,000 characters):
+  - Short description, recommended (77): "Mutual funds made simple: clear next steps and expert guidance on your phone." · others: "Investing, simplified. Mutual funds, powered by expertise." (58) · "Invest in mutual funds by when you need the money, with expert guidance." (72) · "Simple mutual fund investing: research-backed picks and help at every step." (75)
+  - Title ideas (30-character limit): "FundsIndia One: Mutual Funds" (28) · "FundsIndia One: Invest in MFs" (29)
+  - Full description:
+
+    Investing, simplified. Powered by expertise.
+
+    FundsIndia One is a mutual fund app from FundsIndia, made for anyone who wants simple, clear guidance from experts at every step. Open your account right on your phone, pick funds based on when you'll need the money, and make a one-time investment. We'll walk you through each step along the way.
+
+    And we're always close by. Tap Help on any screen, ask us to call you back, or reach our team by email or phone. However you'd like to talk, we're here to help.
+
+    What you can do
+
+    Open your account without paperwork
+    • Sign up with your mobile number and email.
+    • Verify your identity (KYC) on your phone in about 10 minutes, with guided steps that save as you go.
+    • Link your bank account and add a nominee. Nothing to print or courier.
+
+    Invest your way
+    • Invest a one-time amount whenever you like.
+    • Withdraw to your linked bank account when you need the money.
+
+    Choose by when you need the money
+    • Safety Net, under 1 year: for money you may need soon. Money back in 2 days.
+    • Goal Builder, 1–3 years: for a planned expense, like a trip, a car or a down payment.
+    • Wealth Builder, 3+ years: for money you can leave invested for the long term.
+    Each option is a ready set of funds chosen by the FundsIndia research team, so you do not have to compare hundreds of schemes on your own.
+    Already know the funds you want? Search across all funds and invest in the ones you choose.
+
+    Research you can lean on
+    • Fund choices come from FundsIndia's in-house research team.
+    • Fund pages show the scheme's riskometer and link to the scheme documents.
+    • Explore mutual funds by category, or search for a fund you already know.
+
+    Help when you want it
+    • A Help button on every screen, with plain answers to common questions.
+    • Request a callback and we'll call you back within 4 business hours.
+    • Write to help@fundsindia.com or call [helpline number], [days and hours].
+
+    Secure and private
+    • Lock the app with a PIN or your fingerprint.
+    • One-time passwords protect sign-in and important actions.
+    • Your money goes to the fund house, never into our account. Units are held in your name by CAMS or KFintech, the funds' registrars. No demat account is needed.
+
+    Get started in four steps
+    1. Download the app and sign up with your mobile number.
+    2. Complete your KYC on your phone.
+    3. Pick Safety Net, Goal Builder or Wealth Builder, or choose your own funds.
+    4. Make a one-time investment.
+
+    Who it is for
+    FundsIndia One is for resident Indian individuals aged 18 and above who are new to FundsIndia. Already invest with FundsIndia? Everything you've invested is right where it was, in the FundsIndia app. Please continue there.
+
+    Good to know
+    • You invest in Regular plans of mutual funds only, on which we earn a commission from the fund house.
+    • We do not promise or guarantee returns on any investment.
+
+    About FundsIndia
+    FundsIndia One comes from FundsIndia: ₹30,000+ Cr managed · 17+ years · 3L+ investors.
+
+    Disclaimer
+    Mutual fund investments are subject to market risks. Read all scheme related documents carefully. Past performance may or may not be sustained in future and is not a guarantee of any future returns.
+
+    FundsIndia One offers Regular plans only. Wealth India Financial Services Pvt. Ltd. earns commission from asset management companies on investments made through the app.
+
+    Wealth India Financial Services Pvt. Ltd. is an AMFI-registered mutual fund distributor · ARN-69583 · SEBI Reg. INZ000241638.
+    Registered office: [address] · CIN: [CIN]
+
+  - About blurb (373): "FundsIndia One is a mutual fund app from FundsIndia. Open your account on your phone, choose funds by how soon you need the money, and make a one-time investment. Fund choices come from FundsIndia's research team, and help is one tap away on every screen. Regular plans only. Mutual fund investments are subject to market risks. Read all scheme related documents carefully."
+  - Previous (2026-12-08, product's text in the doc, 3,273 characters), the lines the review changes: "Complete onboarding via KYC with quick, easy and guided steps." · "Short term: for money you may need within a year." · "Medium term: for goals one to three years away." · "Long term: for money you can leave invested for three years or more." · "Experienced investor? Search across all funds and pick the ones you want to invest in, as per your choice." · "Request a callback and our team will call you." · "Write to [support email]…" · "Your units are held in your own name with the fund house." · "If you already invest with FundsIndia, please continue on the FundsIndia app." · "FundsIndia One offers Regular plans of mutual funds only. We earn commission from the fund houses on your investments." · "…which has served investors across India for [17+ years · ₹__ Cr+ in assets · __ lakh+ investors]." · "Mutual Fund investments are subject to market risks, read all scheme related documents carefully." · "[Legal entity name] is an AMFI-registered Mutual Fund Distributor · ARN-69583 [· registration valid till DD-MM-YYYY]." · short descriptions and titles that named SIP.
+- Fixes, with the rule each comes from:
+  - KYC line → "verify your identity (KYC)… about 10 minutes… save as you go": first-time gloss for KYC; honest stated time (numbers rule 9; fixed fact).
+  - Short / Medium / Long term → Safety Net · Goal Builder · Wealth Builder with their settled glosses and "Money back in 2 days": the three horizon names are fixed (copy/01 §10, 15–16 Dec, later than the 7 Dec basket lines); access ranks first for near-term money (copy/02).
+  - "as per your choice" → "invest in the ones you choose": plain words; the self-directed switcher wants control, not a label.
+  - Callback → "within 4 business hours": fixed fact; a stated time over "our team will call you".
+  - Support email → help@fundsindia.com (settled Help string). Helpline number and hours stay placeholders.
+  - Units line → "Your money goes to the fund house, never into our account. Units are held in your name by CAMS or KFintech, the funds' registrars.": settled trust strings; the first fear is where the money goes.
+  - Existing investors → "Everything you've invested is right where it was, in the FundsIndia app.": one story, every channel (tenet 8); same words as HOME-S0x.
+  - Commission bullet → the glossary's Regular-plan gloss.
+  - Trust figures → "₹30,000+ Cr managed · 17+ years · 3L+ investors": the approved value-prop set, not mixed with other sets.
+  - Risk line → the settled string, word for word, in the description, the About blurb and the disclaimer.
+  - Legal line → Wealth India Financial Services Pvt. Ltd. and the settled footer line with SEBI Reg. INZ000241638. Registered office and CIN stay placeholders.
+  - Short descriptions and titles → SIP removed, because product took SIP out of this listing.
+- Neighbours: HOME-S0x (same sentence for the existing investor; if its CTA opens a store page, this listing is what they land on) · SCR-001 / SCR-002 (the listing's first line, "Investing, simplified. Powered by expertise.", is the splash headline) · HOME-V (same trust figures and legal line) · HELP-callback (same 4 business hours). No neighbour's words change.
+- Checks: voice plain and second person, no jargon without a gloss; no projection, no return figure, no FD comparison, no fund house named; no "best", "top", "safe", "adviser", "instant", WhatsApp or goal cards; "guarantee" appears only in "We do not promise or guarantee returns" and in the past-performance sentence; no urgency, no "download now"; time claims are the fixed ones (about 10 minutes, 2 days, 4 business hours); Play limits met (80 / 4,000 / title 30).
+- Compliance: [COMPLIANCE] the Regular-plan commission lines (CoC 4(f)) · [COMPLIANCE] the risk line and the past-performance sentence · [COMPLIANCE] "Money back in 2 days" for Safety Net in a public listing · [COMPLIANCE] the trust figures (the live FundsIndia listing says ₹33,000 Cr+; the approved value-prop set says ₹30,000+ Cr) · [COMPLIANCE] "guidance from experts" and "chosen by the FundsIndia research team" (recommendation language) · [COMPLIANCE] the SEBI registration number on a mutual-fund-only listing.
+- Open: (1) the brand mark in the store: the house mark is "FundsIndia | One", the listing and title say "FundsIndia One" (as "Why FundsIndia One?" does); product to pick one for Play. (2) Whether SIP returns to the listing with the next build; the SIP lines are kept in the doc's history. (3) Helpline number, days and hours; registered office and CIN.
 
 ## 6. App screens (MVP-Design-Screens.xlsx, 137 screens)
 
@@ -450,9 +547,9 @@ The screen inventory with a copy status and a pointer to where the words, or the
 |---|---|---|---|---|---|
 | SCR-092 | Invest — choose one-time or SIP | Entry from fund page | Our app | To write |  |
 | SCR-093 | One-time amount | Amount, minimum, cut-off and NAV note | Our app | To write |  |
-| SCR-094 | Order review | Fund, amount, bank, disclosures, consent | Our app | To write |  |
-| SCR-095 | Order OTP / 2FA consent | Confirm the order | Our app | To write |  |
-| SCR-096 | Payment method | Net banking / UPI from the verified bank only | Our app | To write |  |
+| SCR-094 | Order review (cart) | Fund, amount, bank, payment method shown, disclosures, consent | Our app | To write; CTA Draft (2026-12-16, FiCopy for product): "Place order" (journey per product, 16 Dec: the cart carries the chosen payment method; the tap sends the order OTP, which is auto-read, so this tap is the commit). Helper under the button: "We read the OTP sent to {mobile, masked} and place your order." | SCR-095, SCR-096 |
+| SCR-095 | Order OTP / 2FA consent | Confirm the order; OTP auto-read, no CTA on the happy path | Our app | To write; Draft lines (2026-12-16): heading "Placing your order" · line "Reading the OTP sent to {mobile, masked}…" · fallback after ~10 s or on iOS (no SMS auto-read): OTP field + "Enter the OTP" + "Resend OTP" · never "Confirm" as a second tap when auto-read works | Fallback input is a build item, not copy |
+| SCR-096 | Change payment method | Net banking / UPI from the verified bank only; reached from the cart's "Change" | Our app | To write; CTA Draft (2026-12-16, FiCopy for product, revised on the journey from product): "Place order" recommended, the same word as the cart (SCR-094), since the tap does the same thing: sends the auto-read OTP and places the order. "Confirm order" (product's current label) is acceptable but gives one action two names. Withdrawn the same day: "Review order", "Check order", "Get OTP", "Send OTP" (the OTP is read for them, so it is not the thing they are asking for). Avoid "Pay now" (bank or UPI hand-off comes after the OTP), "Proceed", "Submit" | SCR-094, SCR-095 |
 | SCR-097 | Payment hand-off | Bank or UPI app | External | To write |  |
 | SCR-098 | Payment success | Order placed; expected NAV date | Our app | Partial | C6; HOME-S3 |
 | SCR-099 | Payment failed / pending | Retry, pending reconciliation, money-back note | Our app | Partial | C7; doc 29 'no money left your account' |
@@ -557,7 +654,10 @@ Full copy for screens in section 6 once written. Each pack keeps the screen's SC
 
 | Date | Entry | Change | By |
 |---|---|---|---|
+| 2026-12-17 | WEB-playstore | Play Store listing added to the register as a Draft: a review of product's listing text (Claude Doc, 7–8 Dec) against the voice rules, glossary and fixed facts; 16 fixes laid as suggestions in the doc; horizon names, trust figures, risk line, legal line and KYC time aligned to the settled strings; SIP removed from the short descriptions | FiCopy for product |
 | 2026-12-16 | all | Register seeded from docs/37, docs/43, docs/47, docs/48, docs/50 v30, the journey map and MVP-Design-Screens.xlsx | copy agent set-up |
+| 2026-12-16 | SCR-094, SCR-095, SCR-096 | Order CTAs on the journey product described: cart "Place order" → auto-read OTP (no CTA) → payment; change-payment screen uses the same "Place order"; OTP screen draft lines and fallback | FiCopy for product |
+| 2026-12-17 | HOME-S4 | Next-horizon bundle cards replaced by the S0 tenure widget with a status per row (Running · ₹30,000 since Jan on 3+ years; Open on the other two, 1–3 years suggested next); docs/50 v33 | product, via FiCopy |
 | 2026-12-16 | HOME-S0x | Product set the heading "Welcome, {first name}" and the body "Everything you've invested is right where it was…" by two comments on docs/50; carried into docs/50 v32, docs/49, copy/01, 03, 05 and the journey docx. CTA wording left open | product, via FiCopy |
 | 2026-12-16 | HOME-S0x | Crisper block screen for the existing investor: three lines, no "safe", CTA "Open the FundsIndia app"; third board on the transition design link; previous text kept | FiCopy for product |
 | 2026-12-16 | HOME-T (version B) | No-CTA version of the transition: "PAN details done" pill, one value-prop heading, 2-second loader bar, auto-advance; second board on the design link | FiCopy for product |
