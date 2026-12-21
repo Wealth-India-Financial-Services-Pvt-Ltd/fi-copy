@@ -53,13 +53,13 @@ Brand and legal
 - "You invest in Regular plans of mutual funds through FundsIndia, as your distributor (ARN {ARN}). Distributors are paid a commission by the fund house — {link to commission disclosure}." [COMPLIANCE to approve]
 
 Trust and safety
-- "SEBI Registered · Withdraw Anytime · Trusted by 20L+ users" (homepage trust row)
+- "SEBI Registered · Withdraw Anytime · Your own expert" (homepage trust row; 21 Dec 2026, was "Trusted by 20L+ users")
 - "17+ years · ₹35,000 Cr+ managed · 2L+ investors" (product, 18 Dec 2026; value-prop screen and footer; was "₹30,000+ Cr managed · 17+ years · 3L+ investors" and the footer "A personal RM to guide you")
 - "Your money goes to the fund house, never into our account." / "…never to Ananya or to us."
 - "Units are held in your name by CAMS or KFintech" · "Check them any time on MFCentral, without us"
 
 Value-prop screens (V)
-- "Simple from day one — Clear next steps, explained jargon-free. We tell you what to do next, and when there is nothing to do."
+- Value-prop screen, one screen (21 Dec 2026): "Here’s how we’re different" · "Your own expert — A real person who calls only when you ask. No sales calls." · "Simple, no jargon — Clear next steps, and we say when there is nothing to do." · "We keep watch — We track your money and step in when it matters, not every day." · "Continue". Previous three screens, superseded: "Simple from day one — Clear next steps, explained jargon-free. We tell you what to do next, and when there is nothing to do."
 - "Expert guidance, on your terms — A research team picks and reviews the funds. Your RM checks your choices and calls when it matters. Every pick shows its reasoning."
 - "Widely trusted — ₹30,000+ Cr managed · 17+ years · 3L+ investors. Your money goes to the fund house, never into our account." · button "Get started · about 10 min" (time from the PAN check)
 
@@ -71,7 +71,7 @@ Invest now
 - Later variants: "PLAN YOUR NEXT HORIZON" / "See my plan" / "Check it with Ananya first ›"; "WHENEVER YOU'RE READY · YOUR NEXT PLAN" / "Start again, any time"
 
 RM card
-- "Ananya Rao · Your expert · 9 yrs · English, Hindi, Tamil" (21 Dec 2026; was "Your RM · 9 yrs of experience") · lines "Your dedicated expert, for as long as you invest" · "Calls only when you ask. No sales calls" · "Checks your choices before you commit" · "Request a call" · "Not now"
+- "Ananya Rao · Your expert · 9 yrs · English, Hindi, Tamil" (21 Dec 2026; was "Your RM · 9 yrs of experience") · lines "Your dedicated expert, by name" · "Calls only when you ask. No sales calls" · "Checks your choices before you commit" · "Request a call" · "Not now"
 - S0 bullets: "Unbiased advice, suited to your goals" [COMPLIANCE: "unbiased", SD-24; set by the user 16 Dec 2026, replacing "Advice tailored for your goals, at no extra cost"] · "Stays with you throughout your investment journey" · "Calls back within 4 business hours" · CTA "Talk to Ananya" · "Your money goes to the fund house, never to Ananya or to us."
 - S4 bullets: "Checks your choices" · "Reviews with you twice a year" · "Handles changes to your account" · CTA "Request a call"
 - S2: "Check my choice — Ananya looks at the plan with you before you commit. She calls back within 4 business hours."
