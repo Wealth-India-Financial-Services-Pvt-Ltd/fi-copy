@@ -143,7 +143,8 @@ Messages fire off moments in this flow, never off screens (doc 37). A push that 
 ### HOME-S6 · Multi-horizon, second plan
 - Surface: in-app homepage · State: S6 · Before: HOME-S4/S5 · After: invest-now preset → SCR-096 payment (KYC done); HOME-S10
 - Status: Written · Source: docs/50
-- Copy: import card (S4 wording) · "Your horizons": "Under 1 year · Safety Net — ₹2,13,000 invested · money back by Dec 2027 — Running" · "1–3 years · Goal Builder — Nothing here yet · ₹3 lakh FD sits outside — Open" · "3+ years · Wealth Builder — After the 1–3 years plan — Later" · "Plan the next horizon" · invest-now "PLAN YOUR NEXT HORIZON" … "See my plan" · "Check it with Ananya first ›" · plan card "Your plan · 1–3 years — ₹2,13,000 today · money back by Dec 2027 — Taken care of. Nothing to do." · RM "Check my choice — Ananya sees the ladder and the gap. · Request a call"
+- Copy: import card (S4 wording) · "Your horizons": "Under 1 year · Safety Net — ₹2,13,000 invested · money back by Dec 2027 — Running" · "1–3 years · Goal Builder — Nothing here yet · ₹3 lakh FD sits outside — Open" · "3+ years · Wealth Builder — After the 1–3 years plan — Later" · "Plan the next horizon" (opens the invest-now widget preset to the open rung) · plan card "Your plan · 1–3 years — ₹2,13,000 today · money back by Dec 2027 — Taken care of. Nothing to do." · RM "Check my choice — Ananya sees the ladder and the gap. · Request a call"
+  - Previous (2026-12-17, docs/50): a second invest-now widget on the page, eyebrow "PLAN YOUR NEXT HORIZON" … "See my plan" · "Check it with Ananya first ›". Removed because it repeated the horizon ladder; the ladder's "Plan the next horizon" button is the one entry (product, 21 Dec 2026).
 - Four-part message: "Your first plan is funded: ₹2.1 lakh, ready for Dec 2027. Your 3+ years horizon has nothing in it yet; a ₹3 lakh FD sits beside it. Money for 3 or more years can carry more equity than the trip could. Plan it in about 3 minutes, or leave it for now."
 - Rules: a rung opens only after the one below is funded or consciously skipped; risk re-scored from KYC without re-asking.
 
@@ -671,6 +672,7 @@ Full copy for screens in section 6 once written. Each pack keeps the screen's SC
 
 | Date | Entry | Change | By |
 |---|---|---|---|
+| 2026-12-21 | HOME-S6 | Second invest-now widget ("PLAN YOUR NEXT HORIZON") removed: it repeated the horizon ladder; the ladder's "Plan the next horizon" button is the one entry; docs/50 v38 | product, via FiCopy |
 | 2026-12-17 | HOME-H1..H4, HOME-S0 | Three comments on docs/50: several orders are several cards in the stack (three drawn on H2, View all past five); the stock-name search is a plain Explore tile; the risk questionnaire is a five-card swipe stack on H1 and S0 with the result card taking its place; docs/50 v37 | product, via FiCopy |
 | 2026-12-17 | HOME-H1..H4 | Invested pages reordered by product's comment: portfolio unit (three figures) → critical action cards → order status cards (confirmed, allotted, failed, delayed) → information cards, each a swipe stack with a count; docs/50 v36 | product, via FiCopy |
 | 2026-12-17 | HOME-H1..H4 | Homepage structure added: four user states (invested × imported) × twelve modules with the show/hide rule per module and the KYC / order / portfolio-check conditions; new module strings (action area, order status, risk prompt and inline result, stock-name tile, announcement); docs/50 v34 | product, via FiCopy |
