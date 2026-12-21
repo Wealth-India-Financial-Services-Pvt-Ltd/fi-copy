@@ -75,13 +75,15 @@ When two conflict, the lower number wins.
 | here's why, see why | trust us | Show, don't claim |
 | a short explanation the first time ("XIRR, your real annual return") | bare jargon, UCC, KRA without a gloss, NAV without "the price of one unit" | Respect without assuming knowledge |
 | Hi Priya / first name | Dear Customer, kindly, Sir/Madam | Human, not bureaucratic |
-| your RM, Ananya, a person to call | adviser, advisor, wealth advisor, expert advisor | An MFD may not use "adviser" until SD-31 is settled with Compliance |
+| your expert, Ananya, a person to call (changed 21 Dec 2026: product's direction in the Design Freeze Narrative is "expert"; "your RM" was the form until then) | adviser, advisor, wealth advisor, wealth manager, expert advisor | An MFD may not use "adviser" until SD-31 is settled with Compliance; "expert" is flagged to Compliance too |
 | we'll message you, we'll call | you will be notified, you will be contacted | People, not a system |
 | Help, Request a callback | Contact support, raise a ticket | Doc 29's help-led voice |
 | plan, horizon, pot (Safety Net pot) | goal card, % funded, progress bar | Goal-based cards are post-MVP (15 Dec 2026) |
 | unbiased advice, suited to your goals [COMPLIANCE] | at no extra cost, free advice, not on commission | Regular plans cost more than Direct, so "no extra cost" misleads (user, 16 Dec 2026). "Unbiased" is allowed and flagged for Compliance until SD-24 is settled; commission claims stay out |
 | money back by (date) | liquidity, redemption window | Plain words |
 | one-time, monthly SIP | lump sum (first use), systematic investment plan | The app's own labels |
+
+**No umbrella name for what the investor builds (product, locked 18 Dec 2026, Design Freeze Narrative cross-flow decision).** "Wealth plan" is out: it fits the 3+ year basket and jars for the rest. The horizon name carries it, owned by the investor: "Priya's Safety Net", "your Goal Builder", "Priya's Wealth Builder". Where several are listed at once, the label is "Your investments". "Pots", "plan" as a product noun and "goals" were set aside. The first fold asks the question instead of naming a thing: "When do you need the money?" (the doc's form; "want" was ours until 21 Dec). CTA "Show my plan". The one line that invokes the RM everywhere: "Talk to your expert" (Draft, 21 Dec; product suggested "Call your Investment/Wealth Expert"; we say talk because the RM calls back).
 
 ## 6. Rules for numbers, dates and claims
 
@@ -147,7 +149,7 @@ Flag these lines in every draft with `[COMPLIANCE]` and keep the safe form in th
 
 - Brand: **FundsIndia | One**, "by FundsIndia". SMS sign-off "FundsIndia". The legal entity is Wealth India Financial Services Pvt. Ltd.
 - Footer / legal line: "AMFI-registered mutual fund distributor · ARN-69583 · SEBI Reg. INZ000241638".
-- Trust figures (approved for the value-prop screens): "₹30,000+ Cr managed · 17+ years · 3L+ investors". Homepage trust row: "SEBI Registered · Withdraw Anytime · Trusted by 20L+ users". Use the set the screen's source shows; do not mix.
+- Trust figures: "17+ years · ₹35,000 Cr+ managed · 2L+ investors" (product, Design Freeze Narrative, Flow 1 decision, 18 Dec 2026; replaces "₹30,000+ Cr managed · 17+ years · 3L+ investors", which the strategy deck and doc 49 still carry; the 35,000 figure is in-house research and goes to Compliance before launch). Homepage trust row: "SEBI Registered · Withdraw Anytime · Trusted by 20L+ users". Use the set the screen's source shows; do not mix.
 - Where the money goes: "Your money goes to the fund house, never into our account." "Units are held in your name by CAMS or KFintech." "Check them any time on MFCentral, without us."
 - Horizon baskets: **Safety Net** (under 1 year) · **Goal Builder** (1–3 years) · **Wealth Builder** (3+ years). Money back: "in 2 days" for the near-term basket.
 - RM: assigned at PAN submission as a hunting RM, farming from the first transaction; **calls back within 4 business hours**; reviews twice a year; "Your money goes to the fund house, never to Ananya or to us." Before the mobile OTP passes, no callback is offered.
@@ -155,4 +157,4 @@ Flag these lines in every draft with `[COMPLIANCE]` and keep the safe form in th
 - Regular plans only. We are paid a commission by the fund house and say so where we invite an investment.
 - Existing FundsIndia investors are blocked at sign-up and sent to the FundsIndia app. The new app cannot see their book: no fund counts, no dates.
 - WhatsApp is out of scope at launch. Instant redemption is out of V1. Goal-based cards and the RM review card are post-MVP.
-- Example names: Priya (first-timer), Arjun (switcher), Neha (nudged by family); Ananya Rao, "Your RM · 9 yrs of experience". Figures in examples are illustrative and say so.
+- Example names: Priya (first-timer), Arjun (switcher), Neha (nudged by family); Ananya Rao, "Your expert · 9 yrs of experience" (was "Your RM" until 21 Dec 2026). Figures in examples are illustrative and say so.

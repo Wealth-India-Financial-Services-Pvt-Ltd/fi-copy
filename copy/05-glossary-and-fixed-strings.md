@@ -7,7 +7,7 @@ Terms the app uses, the plain gloss to give the first time each appears, and the
 | Term | Say it as | First-time gloss |
 |---|---|---|
 | Plan | "your plan", "Your plan · 1–3 years" | What you invest, for a horizon, in one basket. Not "goal" (post-MVP) |
-| Horizon | "When do you want the money?" | in 1 Year · 1–3 Years · 3+ Years |
+| Horizon | "When do you need the money?" (the freeze narrative's form, 21 Dec 2026; was "want") | in 1 Year · 1–3 Years · 3+ Years |
 | Safety Net | the under-1-year basket | "money back in 2 days", for money you may need soon; "Safety Net pot" once funded |
 | Goal Builder | the 1–3 years basket | "For a planned expense: a trip, a car, a down payment." Low ups and downs |
 | Wealth Builder | the 3+ years basket | Equity-led, for 5 years and more; "Maximum long-term growth" |
@@ -15,7 +15,7 @@ Terms the app uses, the plain gloss to give the first time each appears, and the
 | Past results | "What ₹2,00,000 invested once became…" | always with "as of (date)" and "Worst 12 months: ₹…"; "Past results, not a promise of future returns" |
 | Worst 12 months | the lowest value the same sum reached in any 12-month stretch | shown beside every outcome (SD-27) |
 | Since you started | the home's default return view | "Up ₹2,100 since you started in January · as of 5 Mar" |
-| Your RM | Ananya Rao, "Your RM · 9 yrs of experience" | never "adviser"; "a person to call", "checks your choices" |
+| Your expert (was Your RM until 21 Dec 2026) | Ananya Rao, "Your expert · 9 yrs of experience" | never "adviser", "wealth manager"; "a person to call", "checks your choices"; invoked everywhere by "Talk to your expert" (Draft) |
 | Hunting / farming RM | never said to the investor | internal only |
 | Research team | "FundsIndia Research", "our research team" | "Our team tracks 1,500+ funds"; the hero of the brand |
 | Picked by FundsIndia Research | the fund-picks section title | "These made the cut this month" |
@@ -54,7 +54,7 @@ Brand and legal
 
 Trust and safety
 - "SEBI Registered · Withdraw Anytime · Trusted by 20L+ users" (homepage trust row)
-- "₹30,000+ Cr managed · 17+ years · 3L+ investors" (value-prop screen 3; footer stats "17+ years of track record · ₹30,000+ Cr managed · A personal RM to guide you")
+- "17+ years · ₹35,000 Cr+ managed · 2L+ investors" (product, 18 Dec 2026; value-prop screen and footer; was "₹30,000+ Cr managed · 17+ years · 3L+ investors" and the footer "A personal RM to guide you")
 - "Your money goes to the fund house, never into our account." / "…never to Ananya or to us."
 - "Units are held in your name by CAMS or KFintech" · "Check them any time on MFCentral, without us"
 
@@ -64,14 +64,14 @@ Value-prop screens (V)
 - "Widely trusted — ₹30,000+ Cr managed · 17+ years · 3L+ investors. Your money goes to the fund house, never into our account." · button "Get started · about 10 min" (time from the PAN check)
 
 Invest now
-- Eyebrow "BUILD YOUR WEALTH PLAN" · toggle "Monthly SIP / One-time" · "When do you want the money?" · cards "in 1 Year · Safety Net", "1–3 Years · Goal Builder", "3+ Years · Wealth Builder" with "₹2,58,300 +8.9% · last 3 yrs" (money first, percent in green)
+- (21 Dec 2026: no eyebrow; the fold asks "How much do you want to invest?" then "When do you need the money?"; defaults Monthly SIP · ₹10,000 · 1–3 Years. Previously:) Eyebrow "BUILD YOUR WEALTH PLAN" · toggle "Monthly SIP / One-time" · "When do you want the money?" · cards "in 1 Year · Safety Net", "1–3 Years · Goal Builder", "3+ Years · Wealth Builder" with "₹2,58,300 +8.9% · last 3 yrs" (money first, percent in green)
 - Selected-card strip: "For a planned expense: a trip, a car, a down payment. ✦ Money back in 2 days ✦ Worst 12 months: ₹1,99,800"
 - Footnote: "What ₹2,00,000 invested once became in the Regular plan, as of 12 Dec 2026. Past results, not a promise of future returns"
-- CTA "Show my wealth plan" · link "Not sure which one fits? Get expert guidance ›"
+- CTA "Show my plan" (product, 18 Dec 2026; was "Show my wealth plan") · link "Talk to your expert ›" (Draft 21 Dec; was "Not sure which one fits? Get expert guidance ›")
 - Later variants: "PLAN YOUR NEXT HORIZON" / "See my plan" / "Check it with Ananya first ›"; "WHENEVER YOU'RE READY · YOUR NEXT PLAN" / "Start again, any time"
 
 RM card
-- "Ananya Rao · Your RM · 9 yrs of experience"
+- "Ananya Rao · Your expert · 9 yrs · English, Hindi, Tamil" (21 Dec 2026; was "Your RM · 9 yrs of experience") · lines "Your dedicated expert, for as long as you invest" · "Calls only when you ask. No sales calls" · "Checks your choices before you commit" · "Request a call" · "Not now"
 - S0 bullets: "Unbiased advice, suited to your goals" [COMPLIANCE: "unbiased", SD-24; set by the user 16 Dec 2026, replacing "Advice tailored for your goals, at no extra cost"] · "Stays with you throughout your investment journey" · "Calls back within 4 business hours" · CTA "Talk to Ananya" · "Your money goes to the fund house, never to Ananya or to us."
 - S4 bullets: "Checks your choices" · "Reviews with you twice a year" · "Handles changes to your account" · CTA "Request a call"
 - S2: "Check my choice — Ananya looks at the plan with you before you commit. She calls back within 4 business hours."
@@ -90,7 +90,7 @@ KYC incomplete (S1)
 - "A few steps away from investing" · "About 10 minutes, saved as you go. Your plan is ready and waits for you." · plan box "Your plan ₹2,00,000 · one-time · 1–3 Years · Goal Builder · Money back by Dec 2027 · Edit · Became, past 3 yrs ₹2,58,300 +8.9% · Worst 12 months ₹1,99,800 past results, not a promise" · CTA "Complete KYC"
 
 Why FundsIndia One?
-- "Research you can trust — Every fund is checked by our in-house research team." · "A person to call — Your RM checks your choices and calls when it matters." · "Your money, your name — Units sit with the registrar in your name, never with us." · "Don't invest blindly. Invest with full potential on FundsIndia | One"
+- "Research you can trust — Every fund is checked by our in-house research team." · "A person to call — Your expert checks your choices and calls when it matters." · "Your money, your name — Units sit with the registrar in your name, never with us." · "Don't invest blindly. Invest with full potential on FundsIndia | One"
 
 Help
 - "Help" (header node, every screen) · "Request a callback" · "Callback requested — Ananya will call back within 4 business hours" · email help@fundsindia.com
