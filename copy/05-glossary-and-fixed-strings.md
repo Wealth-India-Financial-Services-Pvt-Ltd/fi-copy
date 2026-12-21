@@ -27,7 +27,7 @@ Terms the app uses, the plain gloss to give the first time each appears, and the
 | Information & announcements | the no-action section | "What happened, and why. Nothing here needs an action." Tags: Update, Monthly |
 | Your (month) story | the monthly narrative | Markets · you · what we reviewed · your RM · to do |
 | Step-up | "Step up your SIP by 10% a year; you can turn it off any time." | offered once from month 6 |
-| Risk profile | "Find your risk profile" | "Five quick questions, about a minute. The result shapes what we suggest." "View and update your risk profile under Profile › Risk profile." Tiers: Conservative · Moderate · Aggressive; scores never shown |
+| Risk profile | section heading "What kind of investor are you, {first name}?" (Draft, 21 Dec 2026); card title "Find your risk profile" | "Five quick questions, about a minute. The result shapes what we suggest." "View and update your risk profile under Profile › Risk profile." Tiers: Conservative · Moderate · Aggressive; scores never shown |
 | KYC | "verify your identity" the first time; then KYC | one state: complete or incomplete; "about 10 minutes, saved as you go"; validated: "a few minutes" |
 | KRA | "the KYC agency" | "Your details are with the KYC agency. It usually takes 2 working days, and there's nothing you need to do." |
 | BSE account / UCC | "your account with BSE, the exchange we place your orders on" | the investor never reads "UCC" |
