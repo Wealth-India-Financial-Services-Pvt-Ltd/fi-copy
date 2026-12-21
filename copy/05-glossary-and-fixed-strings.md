@@ -12,7 +12,7 @@ Terms the app uses, the plain gloss to give the first time each appears, and the
 | Goal Builder | the 1–3 years basket | "For a planned expense: a trip, a car, a down payment." Low ups and downs |
 | Wealth Builder | the 3+ years basket | Equity-led, for 5 years and more; "Maximum long-term growth" |
 | Monthly SIP / One-time | the two ways to invest | "a monthly SIP" the first time, then "SIP"; "one-time" not "lump sum" |
-| Past results | "All figures here come from past performance: what ₹10,000 a month actually became…" (user, 21 Dec 2026: say plainly that every figure is past performance, on every stage; was "What ₹2,00,000 invested once became…") | always with "as of (date)" and "Worst 12 months: ₹…"; closes "The past is no promise of future returns" |
+| Past results | "All figures here come from past performance, as of 12 Dec 2026. The past is no promise of future returns" (user, 21 Dec 2026: say plainly that every figure is past performance, on every stage, and no "what ₹X became" clause; was "What ₹2,00,000 invested once became…") | always with "as of (date)" and "Worst 12 months: ₹…"; closes "The past is no promise of future returns" |
 | Worst 12 months | the lowest value the same sum reached in any 12-month stretch | shown beside every outcome (SD-27) |
 | Since you started | the home's default return view | "Up ₹2,100 since you started in January · as of 5 Mar" |
 | Your expert (was Your RM until 21 Dec 2026) | Ananya Rao, "Your expert · 9 yrs of experience" | never "adviser", "wealth manager"; "a person to call", "checks your choices"; invoked everywhere by "Talk to your expert" (Draft) |
@@ -66,7 +66,7 @@ Value-prop screens (V)
 Invest now
 - (21 Dec 2026: no eyebrow; the fold asks "How much do you want to invest?" then "When do you need the money?"; defaults Monthly SIP · ₹10,000 · 1–3 Years. Previously:) Eyebrow "BUILD YOUR WEALTH PLAN" · toggle "Monthly SIP / One-time" · "When do you want the money?" · cards "in 1 Year · Safety Net", "1–3 Years · Goal Builder", "3+ Years · Wealth Builder" with "₹2,58,300 +8.9% · last 3 yrs" (money first, percent in green)
 - Selected-card strip: "For a planned expense: a trip, a car, a down payment. ✦ Money back in 2 days ✦ Worst 12 months: ₹1,99,800"
-- Footnote (21 Dec 2026, user's comment on doc 50): "All figures here come from past performance: what ₹10,000 a month actually became, as of 12 Dec 2026. The past is no promise of future returns" · lump-sum form "All figures here come from past performance: what ₹3,00,000 invested once actually became, as of 12 Dec 2026. The past is no promise of future returns" · was "What ₹2,00,000 invested once became in the Regular plan, as of 12 Dec 2026. Past results, not a promise of future returns"
+- Footnote (21 Dec 2026, user's comments on doc 50; one line for every widget, SIP or lump sum): "All figures here come from past performance, as of 12 Dec 2026. The past is no promise of future returns" · was "What ₹2,00,000 invested once became in the Regular plan, as of 12 Dec 2026. Past results, not a promise of future returns"
 - CTA "Show my plan" (product, 18 Dec 2026; was "Show my wealth plan") · link "Talk to your expert ›" (Draft 21 Dec; was "Not sure which one fits? Get expert guidance ›")
 - Later variants: "PLAN YOUR NEXT HORIZON" / "See my plan" / "Check it with Ananya first ›"; "WHENEVER YOU'RE READY · YOUR NEXT PLAN" / "Start again, any time"
 
