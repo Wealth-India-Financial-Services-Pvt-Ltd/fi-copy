@@ -67,7 +67,7 @@ Invest now
 - (21 Dec 2026: no eyebrow; the fold asks "How much do you want to invest?" then "When do you need the money?"; defaults Monthly SIP · ₹10,000 · 1–3 Years. Previously:) Eyebrow "BUILD YOUR WEALTH PLAN" · toggle "Monthly SIP / One-time" · "When do you want the money?" · cards "in 1 Year · Safety Net", "1–3 Years · Goal Builder", "3+ Years · Wealth Builder" with "₹2,58,300 +8.9% · last 3 yrs" (money first, percent in green)
 - Selected-card strip: "For a planned expense: a trip, a car, a down payment. ✦ Money back in 2 days ✦ Worst 12 months: ₹1,99,800"
 - Footnote (21 Dec 2026, user's comments on doc 50; one line for every widget, SIP or lump sum): "All figures here come from past performance, as of 12 Dec 2026. The past is no promise of future returns" · was "What ₹2,00,000 invested once became in the Regular plan, as of 12 Dec 2026. Past results, not a promise of future returns"
-- CTA "Show my plan" (product, 18 Dec 2026; was "Show my wealth plan") · link "Talk to your expert ›" (Draft 21 Dec; was "Not sure which one fits? Get expert guidance ›")
+- CTA "Show my plan" (product, 18 Dec 2026; was "Show my wealth plan") · link "Not sure which plan to pick? Talk to your expert ›" (user, 21 Dec; opens the Help box: FAQs · Email us at help@fundsindia.com · Request a callback from your expert; was "Not sure which one fits? Get expert guidance ›")
 - Later variants: "PLAN YOUR NEXT HORIZON" / "See my plan" / "Check it with Ananya first ›"; "WHENEVER YOU'RE READY · YOUR NEXT PLAN" / "Start again, any time"
 
 RM card
