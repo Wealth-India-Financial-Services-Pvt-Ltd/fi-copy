@@ -48,7 +48,7 @@ Mumbai and Chennai add four: the **Land-First Saver** (gold to land; property is
 | **Priya** | First-timer, salaried, trip or car in 1–3 years, FD money, arrived from an ad or a friend | The default "Hi, Priya!" on every homepage state |
 | **Arjun** | Self-directed switcher with funds elsewhere; imports; checks with someone first | Import, "things to check", the review with the RM |
 | **Neha** | Nudged by a cousin's picks; may get a KRA hold | KYC sent back, the "exact problem, exact fix" copy |
-| **Ananya Rao** | "Your RM · 9 yrs of experience" | Every RM card and script; never "adviser" |
+| **Ananya Rao** | "Your expert · 9 yrs of experience" (was "Your RM" until 21 Dec 2026) | Every RM card and script; never "adviser" |
 
 ## 4. The emotional arc
 

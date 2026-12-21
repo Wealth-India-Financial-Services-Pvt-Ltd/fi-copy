@@ -137,7 +137,7 @@ Flag these lines in every draft with `[COMPLIANCE]` and keep the safe form in th
 - Any return figure, past-performance form, or "what it became" illustration (SD-27 form; CoC 4(g)).
 - Any tax figure or tax-saving claim.
 - Recommendation language ("we'd suggest", "our view: hold") — the Head of Advisory and the legal firm set the line between distributor and adviser.
-- "Adviser", "advisor", "wealth advisor" (SD-31). Use "your RM" or the name.
+- "Adviser", "advisor", "wealth advisor", "wealth manager" (SD-31). Use "your expert" (product’s direction, 21 Dec 2026, itself flagged) or the name.
 - "Unbiased" (allowed, flagged, SD-24). "Not on commission", "free advice", "at no extra cost" are not used: we are paid on Regular plans.
 - The Regular-plan and commission disclosure wording wherever we invite an investment (CoC 4(f)); the standard risk line.
 - Nomination opt-out wording (29 May 2026 circular).
