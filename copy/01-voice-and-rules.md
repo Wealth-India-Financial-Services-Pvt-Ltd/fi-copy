@@ -91,7 +91,7 @@ When two conflict, the lower number wins.
 2. Indian formatting: ₹2,14,600; lakh and crore, never million. "₹2 lakh" in prose, "₹2,00,000" in a figure field.
 3. Exact dates over relative ones: "by Thursday, 27 Nov", not "in 2–3 working days". Where the exact date is unknown at write time, the placeholder is `{date}` and the copy says so.
 4. Every NAV-based number carries its as-of date.
-5. **No projections, ever.** Past results only, with the as-of date and the worst period: "What ₹2,00,000 invested once became in the Regular plan, as of 12 Dec 2026. Past results, not a promise of future returns." No "could become", no slider, no "assuming 11% a year" (SD-27; AMFI CoC 4(g); post-MVP roadmap decision 16 Nov).
+5. **No projections, ever.** Past results only, with the as-of date and the worst period: "All figures here come from past performance: what ₹10,000 a month actually became, as of 12 Dec 2026. The past is no promise of future returns." (21 Dec 2026, the user: every stage says plainly that all figures are past performance; was "What ₹2,00,000 invested once became in the Regular plan, as of 12 Dec 2026. Past results, not a promise of future returns.") No "could become", no slider, no "assuming 11% a year" (SD-27; AMFI CoC 4(g); post-MVP roadmap decision 16 Nov).
 6. Compare the right benchmark and name it. Benchmark TRI is the only comparator for returns.
 7. Never make today's red or green change the hero number. The home view defaults to "since you started" and "as of (date)".
 8. Never lead with a loss alone: show it against the horizon and the units bought.
