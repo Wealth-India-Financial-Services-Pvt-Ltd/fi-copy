@@ -7,12 +7,12 @@ Terms the app uses, the plain gloss to give the first time each appears, and the
 | Term | Say it as | First-time gloss |
 |---|---|---|
 | Plan | "your plan", "Your plan · 1–3 years" | What you invest, for a horizon, in one basket. Not "goal" (post-MVP) |
-| Horizon | "When do you need the money?" (the freeze narrative's form, 21 Dec 2026; was "want") | in 1 Year · 1–3 Years · 3+ Years |
+| Horizon | "When do you want the money?" (the Figma widget as is, 22 Dec 2026, the user; the freeze narrative's "need" was the form on 21 Dec) | in 1 Year · 1–3 Years · 3+ Years |
 | Safety Net | the under-1-year basket | "money back in 2 days", for money you may need soon; "Safety Net pot" once funded |
 | Goal Builder | the 1–3 years basket | "For a planned expense: a trip, a car, a down payment." Low ups and downs |
 | Wealth Builder | the 3+ years basket | Equity-led, for 5 years and more; "Maximum long-term growth" |
 | Monthly SIP / One-time | the two ways to invest | "a monthly SIP" the first time, then "SIP"; "one-time" not "lump sum" |
-| Past results | "All figures here come from past performance, as of 12 Dec 2026. The past is no promise of future returns" (user, 21 Dec 2026: say plainly that every figure is past performance, on every stage, and no "what ₹X became" clause; was "What ₹2,00,000 invested once became…") | always with "as of (date)" and "Worst 12 months: ₹…"; closes "The past is no promise of future returns" |
+| Past results | On the first-time widget: "*above numbers are based on past returns" (the Figma widget as is, 22 Dec 2026; no as-of date, flagged [COMPLIANCE]). Elsewhere: "All figures here come from past performance, as of 12 Dec 2026. The past is no promise of future returns" (user, 21 Dec 2026: say plainly that every figure is past performance, on every stage, and no "what ₹X became" clause; was "What ₹2,00,000 invested once became…") | always with "as of (date)" and "Worst 12 months: ₹…"; closes "The past is no promise of future returns" |
 | Worst 12 months | the lowest value the same sum reached in any 12-month stretch | shown beside every outcome (SD-27) |
 | Since you started | the home's default return view | "Up ₹2,100 since you started in January · as of 5 Mar" |
 | Your expert (was Your RM until 21 Dec 2026) | Ananya Rao, "Your expert · 9 yrs of experience" | never "adviser", "wealth manager"; "a person to call", "checks your choices"; invoked everywhere by "Talk to your expert" (Draft) |
@@ -53,7 +53,7 @@ Brand and legal
 - "You invest in Regular plans of mutual funds through FundsIndia, as your distributor (ARN {ARN}). Distributors are paid a commission by the fund house — {link to commission disclosure}." [COMPLIANCE to approve]
 
 Trust and safety
-- "SEBI Registered · Withdraw Anytime · Your own expert" (homepage trust row; 21 Dec 2026, was "Trusted by 20L+ users")
+- "Withdraw Anytime · SEBI Registered · Trusted by 20L+ users" (homepage trust row; the Figma strip as is, 22 Dec 2026; "SEBI Registered · Withdraw Anytime · Your own expert" was the 21 Dec form)
 - "17+ years · ₹35,000 Cr+ managed · 2L+ investors" (product, 18 Dec 2026; value-prop screen and footer; was "₹30,000+ Cr managed · 17+ years · 3L+ investors" and the footer "A personal RM to guide you")
 - "Your money goes to the fund house, never into our account." / "…never to Ananya or to us."
 - "Units are held in your name by CAMS or KFintech" · "Check them any time on MFCentral, without us"
@@ -64,7 +64,8 @@ Value-prop screens (V)
 - "Widely trusted — ₹30,000+ Cr managed · 17+ years · 3L+ investors. Your money goes to the fund house, never into our account." · button "Get started · about 10 min" (time from the PAN check)
 
 Invest now
-- (21 Dec 2026: no eyebrow; the fold asks "How much do you want to invest?" then "When do you need the money?"; defaults Monthly SIP · ₹10,000 · 1–3 Years. Previously:) Eyebrow "BUILD YOUR WEALTH PLAN" · toggle "Monthly SIP / One-time" · "When do you want the money?" · cards "in 1 Year · Safety Net", "1–3 Years · Goal Builder", "3+ Years · Wealth Builder" with "₹2,58,300 +8.9% · last 3 yrs" (money first, percent in green)
+- First-time widget, the Figma design as is (user, 22 Dec 2026; on every frame as the reference): "Let’s get you started" · "How much do you want to invest?" · "Monthly SIP / One-time" · "₹20,000 /monthly" · "When do you want the money?" · "in 1 Year · Safety Net · ₹2.49L* · +7.3% in 1Y" · "1–3 Years · Goal Builder · ₹4.32L* · +8.9% in 3Y" · "↳ For a car, wedding, or home down payment. ✦ Grows Steadily ✦ Smaller market dips" · "3+ Years · Wealth Builder · ₹24.9L* · +12.9% in 10Y" · "*above numbers are based on past returns" · "Show my Plan" · "Not sure which one fits? Get expert guidance ›" [COMPLIANCE: the footnote form]
+- (21 Dec 2026, superseded on the widget by the line above: no eyebrow; the fold asks "How much do you want to invest?" then "When do you need the money?"; defaults Monthly SIP · ₹10,000 · 1–3 Years. Previously:) Eyebrow "BUILD YOUR WEALTH PLAN" · toggle "Monthly SIP / One-time" · "When do you want the money?" · cards "in 1 Year · Safety Net", "1–3 Years · Goal Builder", "3+ Years · Wealth Builder" with "₹2,58,300 +8.9% · last 3 yrs" (money first, percent in green)
 - Selected-card strip: "For a planned expense: a trip, a car, a down payment. ✦ Money back in 2 days ✦ Worst 12 months: ₹1,99,800"
 - Footnote (21 Dec 2026, user's comments on doc 50; one line for every widget, SIP or lump sum): "All figures here come from past performance, as of 12 Dec 2026. The past is no promise of future returns" · was "What ₹2,00,000 invested once became in the Regular plan, as of 12 Dec 2026. Past results, not a promise of future returns"
 - CTA "Show my plan" (product, 18 Dec 2026; was "Show my wealth plan") · link "Not sure which plan to pick? Talk to your expert ›" (user, 21 Dec; opens the Help box: FAQs · Email us at help@fundsindia.com · Request a callback from your expert; was "Not sure which one fits? Get expert guidance ›")
