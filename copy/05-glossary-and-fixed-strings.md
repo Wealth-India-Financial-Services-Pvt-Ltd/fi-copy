@@ -24,7 +24,7 @@ Terms the app uses, the plain gloss to give the first time each appears, and the
 | Things to check | the import health check | overlap, a folio with no nominee, folios missing (old mobile number), risk above profile; each ends in one step |
 | Direct plans, kept as Direct | imported Direct holdings | never relabelled |
 | Bundle | a ready-made basket (post-first-plan) | "Each move shows exit load and tax in rupees before you confirm" |
-| Information & announcements | the no-action section | "What happened, and why. Nothing here needs an action." Tags: Update, Monthly |
+| Updates for you | the no-action section (the announcements stack on H2/H4; the information section in the S states). Heading Approved by product 29 Dec 2026; was "Information & announcements" / "Announcements" | "What happened, and why. Nothing here needs an action." Tags: Update, Monthly |
 | Your (month) story | the monthly narrative | Markets · you · what we reviewed · your RM · to do |
 | Step-up | "Step up your SIP by 10% a year; you can turn it off any time." | offered once from month 6 |
 | Risk profile | section heading "What kind of investor are you, {first name}?" (Draft, 21 Dec 2026); card title "Find your risk profile" | "Five quick questions, about a minute. The result shapes what we suggest." "View and update your risk profile under Profile › Risk profile." Tiers: Conservative · Moderate · Aggressive; scores never shown |
